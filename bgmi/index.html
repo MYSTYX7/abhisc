@@ -4695,6 +4695,59 @@
         overflow: hidden;
         letter-spacing: 0.04em;
       }
+    
+      /* ---------- AI Import page ---------- */
+      #aiPanel { width: 100%; }
+      body:not([data-page="ai"]) #aiPanel { display: none; }
+      body[data-page="ai"] .app > .panel:first-child,
+      body[data-page="ai"] #pv { display: none !important; }
+      body[data-page="ai"] .app {
+        grid-template-columns: minmax(0, 1100px);
+        justify-content: center;
+      }
+      #aiPanel .ai-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+      @media (max-width: 760px) { #aiPanel .ai-cols { grid-template-columns: 1fr; } }
+      #aiPanel .ai-step { font: 400 20px "Bebas Neue", sans-serif; letter-spacing: 0.05em; margin: 0 0 6px; }
+      #aiPanel .ai-step b { color: var(--ac); font-weight: 400; }
+      #aiPanel label.ai-zone {
+        display: block; margin: 0; padding: 18px 12px; text-align: center; cursor: pointer;
+        border: 2px dashed var(--line); border-radius: 10px; color: var(--mut); font-size: 13px;
+      }
+      #aiPanel label.ai-zone:hover, #aiPanel label.ai-zone.over { border-color: var(--ac); color: var(--tx); }
+      #aiPanel .ai-zone input { display: none; }
+      #aiPanel .ai-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
+      #aiPanel .ai-th { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #120a0b; }
+      #aiPanel .ai-th img { display: block; width: 100%; height: 70px; object-fit: cover; }
+      #aiPanel .ai-th button {
+        position: absolute; top: 2px; right: 2px; padding: 0 6px; line-height: 20px; font-size: 14px;
+        background: rgba(0, 0, 0, 0.7);
+      }
+      #aiPanel .ai-th span { display: block; font-size: 10px; padding: 2px 4px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #aiPanel .ai-slotbox { margin-top: 8px; font-size: 12px; color: var(--mut); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      #aiPanel .ai-slotbox button { padding: 3px 8px; font-size: 11px; }
+      #aiPanel .ai-log { margin-top: 10px; font-size: 12px; color: var(--mut); white-space: pre-wrap; min-height: 18px; }
+      #aiPanel .ai-log.err { color: #ff8a7a; }
+      #aiPanel .ai-wrap { overflow-x: auto; margin-top: 8px; }
+      #aiPanel table.ai-t { width: 100%; border-collapse: collapse; font-size: 13px; }
+      #aiPanel .ai-t th { text-align: left; font-size: 11px; color: var(--mut); font-weight: 600; padding: 4px 6px; white-space: nowrap; }
+      #aiPanel .ai-t td { padding: 6px; border-top: 1px solid var(--line); vertical-align: top; }
+      #aiPanel .ai-t input[type="number"] { width: 64px; }
+      #aiPanel .ai-t input.ai-team { min-width: 140px; }
+      #aiPanel .ai-t select { min-width: 150px; }
+      #aiPanel .ai-pl { font-size: 12px; line-height: 1.5; }
+      #aiPanel .ai-pl i { font-style: normal; color: var(--mut); }
+      #aiPanel .ai-pill { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+      #aiPanel .ai-pill.ok { background: rgba(61, 220, 132, 0.18); color: #5ee29a; }
+      #aiPanel .ai-pill.low { background: rgba(255, 176, 32, 0.18); color: #ffb020; }
+      #aiPanel .ai-pill.none { background: rgba(255, 90, 90, 0.18); color: #ff8a7a; }
+      #aiPanel .ai-sum { margin-top: 10px; font-size: 13px; }
+      #aiPanel .ai-warn { color: #ffb020; font-size: 12px; margin-top: 4px; }
+      #aiPanel pre.ai-raw { max-height: 260px; overflow: auto; font-size: 11px; background: #120a0b; padding: 8px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; }
+      #aiToast {
+        position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99;
+        background: #1f3a2a; color: #d6ffe6; border: 1px solid #3ddc84; border-radius: 8px;
+        padding: 10px 16px; font-size: 13px; font-weight: 600; display: none; max-width: 90vw;
+      }
     </style>
   </head>
   <body>
@@ -4706,7 +4759,8 @@
       ><button id="navSched" data-p="sched" role="tab">Schedule</button
       ><button id="navTeams" data-p="teams" role="tab">Teams Playing</button
       ><button id="navTop" data-p="top" role="tab">Top Players</button
-      ><button id="navCert" data-p="cert" role="tab">Certificate</button>
+      ><button id="navCert" data-p="cert" role="tab">Certificate</button
+      ><button id="navAi" data-p="ai" role="tab">AI Import</button>
     </div>
     <div class="app">
       <div class="panel">
@@ -4999,9 +5053,8 @@
               position and kills fill the teams in order.
             </p>
           </details>
-          <details>
-            <summary>Paste team names</summary>
-            <textarea
+          <label for="csvPaste">Paste team names</label>
+          <textarea
             id="csvPaste"
             rows="4"
             placeholder="Team A&#10;Team B&#10;Team C"
@@ -5015,16 +5068,12 @@
             One team per line. You can also paste CSV lines like
             name, tag, position, kills.
           </p>
-          </details>
-          <details>
-            <summary>Import and export matches</summary>
           <label>Import saved matches (CSV or Excel)</label
           ><input
             id="matchesImport"
             type="file"
             accept=".csv,.xlsx,.xls,text/csv"
           />
-          <label>Export all matches</label>
           <div class="acts">
             <button id="exportCSV">Export matches to CSV</button
             ><button id="exportXLSX">Export matches to Excel</button>
@@ -5039,7 +5088,6 @@
             importing saved matches, add to existing teams instead of
             replacing</label
           >
-          </details>
           <p class="hint">
             Pick a match tab to enter its results and generate that match's
             table. The Overall tab adds up every match. Leave position empty if
@@ -5387,6 +5435,95 @@
         <div id="stage"><div id="poster"></div></div>
       </div>
     </div>
+    <div class="panel" id="aiPanel">
+      <h2>AI Import</h2>
+      <p class="hint" style="margin-top: 0">
+        Upload the in-game <b>slot list</b> screenshot(s) and the <b>result</b>
+        screenshot(s). An OpenRouter vision model reads the player names, ranks and finishes (kills),
+        the players are matched to slots, slots are matched to team names from
+        your <b>Slot List</b> tab, and the points are added to the Points Table.
+      </p>
+      <details class="grp" id="aiCfgBox">
+        <summary class="gs">OpenRouter settings</summary>
+        <label for="aiKey">OpenRouter API key</label>
+        <input id="aiKey" type="password" autocomplete="off" placeholder="sk-or-v1-..." />
+        <label class="ce-qr-toggle"><input id="aiRemember" type="checkbox" />Remember the key in this browser</label>
+        <div class="two">
+          <div>
+            <label for="aiModel">Model (slug)</label>
+            <input id="aiModel" list="aiModels" />
+            <datalist id="aiModels">
+              <option value="~anthropic/claude-sonnet-latest"></option>
+              <option value="google/gemini-2.5-flash"></option>
+              <option value="openai/gpt-4o"></option>
+              <option value="qwen/qwen2.5-vl-72b-instruct"></option>
+            </datalist>
+          </div>
+          <div>
+            <label for="aiEndpoint">API base URL</label>
+            <input id="aiEndpoint" />
+          </div>
+        </div>
+        <div class="acts"><button type="button" id="aiTest">Test connection</button></div>
+        <div class="ai-log" id="aiTestLog" role="status"></div>
+        <p class="hint">
+          Create a key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color: var(--ac)">openrouter.ai/keys</a>.
+          Pick a model that accepts images; all slugs are listed at
+          <a href="https://openrouter.ai/models" target="_blank" rel="noopener" style="color: var(--ac)">openrouter.ai/models</a>.
+          The key is stored only in this browser and sent only to the base URL above.
+        </p>
+      </details>
+
+      <div class="ai-cols">
+        <div>
+          <div class="ai-step"><b>1</b> Slot list screenshots</div>
+          <label class="ai-zone" id="aiSlotZone">
+            Click or drop images here<br /><small>Each card shows the slot number and the player names</small>
+            <input id="aiSlotFile" type="file" accept="image/*" multiple />
+          </label>
+          <div class="ai-thumbs" id="aiSlotThumbs"></div>
+          <div class="ai-slotbox" id="aiSlotBox"></div>
+        </div>
+        <div>
+          <div class="ai-step"><b>2</b> Result screenshots</div>
+          <label class="ai-zone" id="aiResZone">
+            Click or drop images here<br /><small>Add every scrolled screenshot of the ranking</small>
+            <input id="aiResFile" type="file" accept="image/*" multiple />
+          </label>
+          <div class="ai-thumbs" id="aiResThumbs"></div>
+        </div>
+      </div>
+
+      <div class="acts">
+        <button class="pri" id="aiRun" type="button">Read screenshots &amp; match</button>
+      </div>
+      <div class="ai-log" id="aiLog" role="status"></div>
+
+      <div id="aiReview" style="display: none">
+        <div class="ai-step" style="margin-top: 14px"><b>3</b> Check and add to Points Table</div>
+        <div class="ai-sum" id="aiSum"></div>
+        <div class="ai-wrap"><table class="ai-t"><thead><tr>
+          <th>Rank</th><th>Players read (finishes)</th><th>Kills</th><th>Slot</th><th>Team</th><th></th>
+        </tr></thead><tbody id="aiRows"></tbody></table></div>
+        <div class="two" style="margin-top: 12px">
+          <div>
+            <label for="aiTarget">Add to</label>
+            <select id="aiTarget"></select>
+          </div>
+          <div style="align-self: end"><button class="pri" id="aiApply" type="button" style="width: 100%">Add to Points Table</button></div>
+        </div>
+        <p class="hint">
+          Points follow the points system on the Points Table tab (position points + kills). Kills are the sum of the
+          four players' finishes.
+        </p>
+      </div>
+
+      <details class="grp" id="aiRawBox" style="display: none">
+        <summary class="gs">Raw AI output</summary>
+        <pre class="ai-raw" id="aiRaw"></pre>
+      </details>
+    </div>
+    <div id="aiToast" role="status"></div>
     <div
       id="modal"
       role="dialog"
@@ -5964,6 +6101,7 @@
           "#teams": "teams",
           "#top": "top",
           "#cert": "cert",
+          "#ai": "ai",
         }[location.hash] || "pts";
       let SC = {
         merge: true,
@@ -8211,6 +8349,7 @@
           ["navTeams", "teams"],
           ["navTop", "top"],
           ["navCert", "cert"],
+          ["navAi", "ai"],
         ].forEach((x) => $(x[0]).classList.toggle("on", p === x[1]));
         const T = {
           pts: [
@@ -8231,6 +8370,7 @@
             "Certificate details",
             "BGMI Certificate Generator",
           ],
+          ai: ["AI import", "AI import", "BGMI AI Import"],
         }[p];
         $("ptitle").textContent = T[0];
         $("gtitle").textContent = T[1];
@@ -8243,6 +8383,7 @@
         else if (p === "teams") teamsEditor();
         else if (p === "top") topEditor();
         else if (p === "cert") certEditor();
+        else if (p === "ai") window.aiEditor && window.aiEditor();
         else editor();
       }
       document.querySelector(".nav").onclick = (e) => {
@@ -8257,6 +8398,7 @@
             "#teams": "teams",
             "#top": "top",
             "#cert": "cert",
+          "#ai": "ai",
           }[location.hash] || "pts";
         if (p !== page) setPage(p);
       });
@@ -8651,7 +8793,6 @@
             Background: "Image behind the poster",
             "Points system and display": "Scoring rules, qualified teams",
             "Paste team names": "One name per line",
-            "Import and export matches": "CSV or Excel backup",
           };
           const setSubs = () =>
             panel.querySelectorAll("summary").forEach((s) => {
@@ -9163,6 +9304,613 @@
         } catch (err) {
           console.error("Collapsible sections failed", err);
         }
+      })();
+      /* ---------- AI Import (OpenRouter vision) ---------- */
+      (function () {
+        const CFG_KEY = "bpt_or",
+          SLOT_KEY = "bpt_ai_slots";
+        const DEF = {
+          endpoint: "https://openrouter.ai/api/v1",
+          model: "~anthropic/claude-sonnet-latest",
+          key: "",
+          remember: false,
+        };
+        const rd = (k, d) => {
+          try {
+            const v = JSON.parse(localStorage.getItem(k));
+            return v == null ? d : v;
+          } catch (_) {
+            return d;
+          }
+        };
+        const wr = (k, v) => {
+          try {
+            localStorage.setItem(k, JSON.stringify(v));
+          } catch (_) {}
+        };
+        const S = {
+          cfg: Object.assign({}, DEF, rd(CFG_KEY, {})),
+          slotImgs: [],
+          resImgs: [],
+          slots: rd(SLOT_KEY, []),
+          rows: [],
+          target: null,
+          raw: [],
+          busy: false,
+        };
+
+        const SLOT_PROMPT =
+          "This is a screenshot of a BGMI / PUBG Mobile esports lobby team list. Each team card has a large slot number " +
+          "(the team number) on the left and up to 4 player names stacked next to it. " +
+          'Return ONLY valid JSON, no markdown, in this shape: {"slots":[{"slot":12,"players":["name1","name2","name3","name4"]}]}. ' +
+          "Rules: copy every player name exactly as written, including clan tags, prefixes, digits and special characters. " +
+          "Include every player of every fully visible card. Ignore the '/0 Eliminations' text, the header ('Remaining', 'Team'), " +
+          "the close button and the blurred background. slot must be an integer. Skip cards that are cut off.";
+        const RES_PROMPT =
+          "This is a screenshot of a BGMI / PUBG Mobile match result (ranking) screen. Each block is one team. " +
+          "The rank is the big number at the left of the block; the first-place block shows a crown/medal badge instead of a number, so its rank is 1. " +
+          "Each block lists up to 4 players, and each player has a count at the right such as '5 finishes', '1 finish' or '0 finishes' (finishes = kills). " +
+          'Return ONLY valid JSON, no markdown, in this shape: {"results":[{"rank":1,"players":[{"name":"exact name","finishes":3}]}]}. ' +
+          "Rules: copy every player name exactly as written, including clan tags, digits and special characters. finishes and rank must be integers. " +
+          "Include only blocks that are fully visible; skip a block that is cut off at the top or bottom edge. Ignore buttons such as 'Continue'.";
+
+        /* ---------- helpers ---------- */
+        const FOLD = { 0: "o", 1: "l", i: "l", 5: "s", 8: "b" };
+        const norm = (s) =>
+          String(s || "")
+            .normalize("NFKD")
+            .toLowerCase()
+            .replace(/[̀-ͯ]/g, "")
+            .replace(/[^\p{L}\p{N}]/gu, "")
+            .replace(/[01i58]/g, (c) => FOLD[c]);
+        function lev(a, b) {
+          const m = a.length,
+            n = b.length;
+          if (!m) return n;
+          if (!n) return m;
+          let prev = Array.from({ length: n + 1 }, (_, j) => j);
+          for (let i = 1; i <= m; i++) {
+            const cur2 = [i];
+            for (let j = 1; j <= n; j++)
+              cur2[j] = Math.min(
+                prev[j] + 1,
+                cur2[j - 1] + 1,
+                prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+              );
+            prev = cur2;
+          }
+          return prev[n];
+        }
+        const THRESH = 0.78;
+        function sim(a, b) {
+          const x = norm(a),
+            y = norm(b);
+          if (!x || !y) return 0;
+          if (x === y) return 1;
+          if (Math.min(x.length, y.length) < 3) return 0;
+          if (Math.min(x.length, y.length) >= 4 && (x.includes(y) || y.includes(x))) return 0.9;
+          return 1 - lev(x, y) / Math.max(x.length, y.length);
+        }
+        // How well does a result group (list of players) fit a slot (list of names)?
+        function fit(players, names) {
+          const pairs = [];
+          players.forEach((p, i) =>
+            names.forEach((n, j) => {
+              const s = sim(p.name, n);
+              if (s >= THRESH) pairs.push([s, i, j]);
+            }),
+          );
+          pairs.sort((a, b) => b[0] - a[0]);
+          const ui = new Set(),
+            uj = new Set();
+          let count = 0,
+            score = 0;
+          for (const [s, i, j] of pairs) {
+            if (ui.has(i) || uj.has(j)) continue;
+            ui.add(i);
+            uj.add(j);
+            count++;
+            score += s;
+          }
+          return { count, score };
+        }
+        function matchRows(groups, slots) {
+          const cand = [];
+          groups.forEach((g, gi) =>
+            slots.forEach((s, si) => {
+              const f = fit(g.players, s.players);
+              if (f.count > 0) cand.push({ gi, si, count: f.count, score: f.score });
+            }),
+          );
+          cand.sort((a, b) => b.count - a.count || b.score - a.score);
+          const gUsed = new Map(),
+            sUsed = new Set();
+          for (const c of cand) {
+            if (gUsed.has(c.gi) || sUsed.has(c.si)) continue;
+            gUsed.set(c.gi, c);
+            sUsed.add(c.si);
+          }
+          return groups.map((g, gi) => {
+            const c = gUsed.get(gi),
+              kills = g.players.reduce((t, p) => t + (parseInt(p.finishes) || 0), 0);
+            const row = { rank: g.rank, players: g.players, kills, slot: "", team: "", conf: "none" };
+            if (c) {
+              row.slot = String(slots[c.si].slot);
+              row.team = teamFor(row.slot);
+              row.conf = c.count >= Math.min(2, g.players.length) ? "ok" : "low";
+            }
+            return row;
+          });
+        }
+        const teamFor = (slot) => {
+          const t = (SL.teams || []).find((x) => String(x.n).trim() === String(slot).trim());
+          return t && String(t.name || "").trim() ? t.name : "Team " + slot;
+        };
+        const slotChoices = () => {
+          const m = new Map();
+          (SL.teams || []).forEach((t) => m.set(String(t.n).trim(), t.name));
+          S.slots.forEach((s) => {
+            if (!m.has(String(s.slot))) m.set(String(s.slot), "");
+          });
+          return [...m.entries()].sort((a, b) => (parseFloat(a[0]) || 0) - (parseFloat(b[0]) || 0));
+        };
+        const matchEmpty = (i) => !teams.some((t) => t.m[i] && String(t.m[i].p || "").trim() !== "");
+
+        /* ---------- images ---------- */
+        function readImage(file) {
+          return new Promise((res, rej) => {
+            const fr = new FileReader();
+            fr.onerror = () => rej(new Error("Could not read " + file.name));
+            fr.onload = () => {
+              const url = fr.result,
+                img = new Image();
+              img.onerror = () => rej(new Error(file.name + " is not a readable image"));
+              img.onload = () => {
+                const big = Math.max(img.naturalWidth, img.naturalHeight);
+                if (big <= 2000 && file.size < 1500000 && /^data:image\/(png|jpe?g|webp)/.test(url)) return res(url);
+                const k = Math.min(1, 2000 / big),
+                  c = document.createElement("canvas");
+                c.width = Math.round(img.naturalWidth * k);
+                c.height = Math.round(img.naturalHeight * k);
+                c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+                res(c.toDataURL("image/jpeg", 0.92));
+              };
+              img.src = url;
+            };
+            fr.readAsDataURL(file);
+          });
+        }
+
+        /* ---------- OpenRouter call ---------- */
+        function extractJSON(text) {
+          let t = String(text || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+          const a = t.indexOf("{"),
+            b = t.lastIndexOf("}");
+          if (a < 0 || b < a) throw new Error("The model did not return JSON: " + t.slice(0, 120));
+          try {
+            return JSON.parse(t.slice(a, b + 1));
+          } catch (e) {
+            throw new Error("The model returned invalid JSON: " + t.slice(0, 120));
+          }
+        }
+        const cleanKey = () => String(S.cfg.key || "").replace(/^\s*bearer\s+/i, "").replace(/[\s\u200b-\u200f\u2060\ufeff]+/g, "");
+        function orHeaders(key) {
+          const h = { "Content-Type": "application/json", Authorization: "Bearer " + key, "X-OpenRouter-Title": "BGMI Studio" };
+          if (/^https?:/.test(location.origin)) h["HTTP-Referer"] = location.origin;
+          return h;
+        }
+        function apiErr(status, body) {
+          let m = String(body || "").slice(0, 200);
+          try {
+            const j = JSON.parse(body);
+            m = (j.error && (j.error.message || j.error.code)) || j.message || m;
+          } catch (_) {}
+          const hint =
+            { 401: " (check the API key)", 402: " (not enough OpenRouter credits)", 403: " (blocked or moderated)", 404: " (check the model slug)", 429: " (rate limited, wait and retry)" }[status] || "";
+          const e = new Error("API error " + status + ": " + m + hint);
+          e.status = status;
+          return e;
+        }
+        function outText(j) {
+          // chat completions shape
+          let c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+          if (Array.isArray(c)) c = c.map((x) => x.text || "").join("");
+          if (c) return c;
+          // responses shape
+          if (typeof j.output_text === "string" && j.output_text) return j.output_text;
+          if (Array.isArray(j.output))
+            return j.output
+              .filter((o) => o.type === "message")
+              .flatMap((o) => o.content || [])
+              .map((x) => x.text || "")
+              .join("");
+          return "";
+        }
+        async function post(path, payload, key) {
+          let r;
+          try {
+            r = await fetch(String(S.cfg.endpoint || "").trim().replace(/\/+$/, "") + path, {
+              method: "POST",
+              headers: orHeaders(key),
+              body: JSON.stringify(payload),
+            });
+          } catch (e) {
+            throw new Error("Could not reach OpenRouter (" + e.message + "). Check your internet connection and the base URL.");
+          }
+          const body = await r.text();
+          if (!r.ok) throw apiErr(r.status, body);
+          let j;
+          try {
+            j = JSON.parse(body);
+          } catch (_) {
+            throw new Error("Unexpected API response: " + body.slice(0, 120));
+          }
+          if (j.error) throw apiErr(j.error.code || 500, JSON.stringify(j));
+          return j;
+        }
+        // One request. Text-only when dataUrl is empty. Tries chat completions, then the Responses API.
+        async function askAI(dataUrl, prompt) {
+          const model = S.cfg.model,
+            key = cleanKey();
+          if (!key) throw new Error("Enter your OpenRouter API key first.");
+          if (/[^\x21-\x7e]/.test(key))
+            throw new Error("The API key contains characters that are not allowed. Delete it and paste only the key, which looks like sk-or-v1-xxxx.");
+          const chat = {
+            model,
+            temperature: 0,
+            messages: [
+              {
+                role: "user",
+                content: dataUrl
+                  ? [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: dataUrl } }]
+                  : prompt,
+              },
+            ],
+          };
+          try {
+            return outText(await post("/chat/completions", chat, key));
+          } catch (e) {
+            if (![400, 404, 405, 422].includes(e.status) || !dataUrl) throw e;
+            const resp = {
+              model,
+              input: [
+                { role: "user", content: [{ type: "input_text", text: prompt }, { type: "input_image", image_url: dataUrl }] },
+              ],
+            };
+            try {
+              return outText(await post("/responses", resp, key));
+            } catch (e2) {
+              throw e; // report the original error
+            }
+          }
+        }
+        async function pool(items, n, fn) {
+          let i = 0;
+          const out = new Array(items.length);
+          await Promise.all(
+            Array.from({ length: Math.min(n, items.length) }, async () => {
+              while (i < items.length) {
+                const k = i++;
+                try {
+                  out[k] = { ok: true, v: await fn(items[k], k) };
+                } catch (e) {
+                  out[k] = { ok: false, e };
+                }
+              }
+            }),
+          );
+          return out;
+        }
+
+        /* ---------- UI ---------- */
+        const log = (t, err) => {
+          const el = $("aiLog");
+          el.textContent = t;
+          el.classList.toggle("err", !!err);
+        };
+        function toast(t) {
+          const el = $("aiToast");
+          el.textContent = t;
+          el.style.display = "block";
+          clearTimeout(toast.t);
+          toast.t = setTimeout(() => (el.style.display = "none"), 4500);
+        }
+        function thumbs() {
+          [
+            ["aiSlotThumbs", S.slotImgs, "slot"],
+            ["aiResThumbs", S.resImgs, "res"],
+          ].forEach(([id, list, kind]) => {
+            $(id).innerHTML = list
+              .map(
+                (x, i) =>
+                  `<div class="ai-th"><img src="${x.url}" alt=""><button type="button" data-k="${kind}" data-i="${i}" aria-label="Remove image">×</button><span>${esc(x.file.name)}</span></div>`,
+              )
+              .join("");
+          });
+          const nums = S.slots.map((s) => s.slot).sort((a, b) => a - b);
+          $("aiSlotBox").innerHTML = S.slots.length
+            ? `<span>Slot data saved for ${S.slots.length} team${S.slots.length === 1 ? "" : "s"} (slots ${esc(nums.join(", "))}). It is reused for the next result screenshots.</span><button type="button" id="aiSlotClear">Clear</button>`
+            : "";
+        }
+        function addFiles(kind, files) {
+          const list = kind === "slot" ? S.slotImgs : S.resImgs;
+          [...files]
+            .filter((f) => /^image\//.test(f.type))
+            .forEach((f) => list.push({ file: f, url: URL.createObjectURL(f) }));
+          thumbs();
+        }
+        function review() {
+          const box = $("aiReview");
+          box.style.display = S.rows.length ? "" : "none";
+          if (!S.rows.length) return;
+          const ch = slotChoices();
+          $("aiRows").innerHTML = S.rows
+            .map((r, i) => {
+              const opts =
+                `<option value="">— not matched —</option>` +
+                ch
+                  .map(
+                    ([n, nm2]) =>
+                      `<option value="${esc(n)}" ${n === r.slot ? "selected" : ""}>${esc(n)}${nm2 ? " · " + esc(nm2) : ""}</option>`,
+                  )
+                  .join("");
+              const pl = r.players.map((p) => `${esc(p.name)} <i>(${parseInt(p.finishes) || 0})</i>`).join("<br>");
+              const label = { ok: "Matched", low: "Check this match", none: "No match" }[r.conf];
+              return `<tr>
+                <td><input type="number" min="1" data-i="${i}" data-f="rank" value="${esc(r.rank)}" aria-label="Rank"></td>
+                <td class="ai-pl">${pl}</td>
+                <td><input type="number" min="0" data-i="${i}" data-f="kills" value="${esc(r.kills)}" aria-label="Kills"></td>
+                <td><select data-i="${i}" data-f="slot" aria-label="Slot">${opts}</select><br><span class="ai-pill ${r.conf}">${label}</span></td>
+                <td><input class="ai-team" data-i="${i}" data-f="team" value="${esc(r.team)}" aria-label="Team name"></td>
+                <td><button type="button" data-del="${i}" aria-label="Remove row">×</button></td></tr>`;
+            })
+            .join("");
+          const matched = S.rows.filter((r) => r.slot !== "").length,
+            low = S.rows.filter((r) => r.conf === "low").length;
+          const dupSlots = S.rows.map((r) => r.slot).filter((s, i, a) => s !== "" && a.indexOf(s) !== i);
+          const ranks = S.rows.map((r) => String(r.rank)).filter(Boolean);
+          const dupRanks = ranks.filter((s, i, a) => a.indexOf(s) !== i);
+          let h = `<b>${S.rows.length}</b> team${S.rows.length === 1 ? "" : "s"} read, <b>${matched}</b> matched to a slot`;
+          if (low) h += `, <b>${low}</b> to double-check`;
+          h += ".";
+          if (dupSlots.length) h += `<div class="ai-warn">Slot ${esc([...new Set(dupSlots)].join(", "))} is used by more than one row.</div>`;
+          if (dupRanks.length) h += `<div class="ai-warn">Rank ${esc([...new Set(dupRanks)].join(", "))} appears more than once.</div>`;
+          const missing = ch.filter(([n]) => S.slots.some((s) => String(s.slot) === n) && !S.rows.some((r) => r.slot === n));
+          if (missing.length)
+            h += `<div class="ai-warn">No result yet for slot ${esc(missing.map((m) => m[0]).join(", "))}. Add more result screenshots if the ranking continues.</div>`;
+          $("aiSum").innerHTML = h;
+          targetOpts();
+        }
+        function targetOpts() {
+          let o = `<option value="new">New match (Match ${nm + 1})</option>`;
+          for (let i = 0; i < nm; i++) o += `<option value="${i}">Match ${i + 1}${matchEmpty(i) ? " (empty)" : ""}</option>`;
+          const sel = $("aiTarget");
+          if (S.target == null || (S.target !== "new" && +S.target >= nm))
+            S.target = typeof cur === "number" && matchEmpty(cur) ? String(cur) : "new";
+          sel.innerHTML = o;
+          sel.value = S.target;
+        }
+        function rawView() {
+          $("aiRawBox").style.display = S.raw.length ? "" : "none";
+          $("aiRaw").textContent = S.raw.map((x) => `# ${x.kind}: ${x.name}\n${x.text}`).join("\n\n");
+        }
+
+        /* ---------- run ---------- */
+        async function run() {
+          if (S.busy) return;
+          if (!S.cfg.key.trim() || /[^\x21-\x7e\s\u200b-\u200f\u2060\ufeff]/.test(S.cfg.key)) {
+            $("aiCfgBox").open = true;
+            $("aiKey").focus();
+            return log("Enter your OpenRouter API key in the settings first (only the key, like sk-or-v1-xxxx).", true);
+          }
+          if (!S.resImgs.length) return log("Add at least one result screenshot.", true);
+          if (!S.slotImgs.length && !S.slots.length)
+            return log("Add a slot list screenshot first. Without it the players cannot be matched to team slots.", true);
+          S.busy = true;
+          $("aiRun").disabled = true;
+          S.raw = [];
+          const jobs = [
+            ...S.slotImgs.map((x) => ({ kind: "slot", x })),
+            ...S.resImgs.map((x) => ({ kind: "result", x })),
+          ];
+          let done = 0;
+          log(`Reading ${jobs.length} screenshot${jobs.length === 1 ? "" : "s"}…`);
+          S.halt = false;
+          const out = await pool(jobs, 1, async (j) => {
+            if (S.halt) throw new Error("Skipped because the API asked us to stop (see the first error).");
+            const url = await readImage(j.x.file);
+            let text;
+            try {
+              text = await askAI(url, j.kind === "slot" ? SLOT_PROMPT : RES_PROMPT);
+            } catch (e) {
+              if (/API error (401|402|403|429)/.test(e.message)) S.halt = true;
+              throw e;
+            }
+            S.raw.push({ kind: j.kind, name: j.x.file.name, text });
+            const data = extractJSON(text);
+            log(`Reading ${jobs.length} screenshot${jobs.length === 1 ? "" : "s"}… (${++done} done)`);
+            return data;
+          });
+          const errs = [];
+          const newSlots = [],
+            groups = [];
+          out.forEach((o, i) => {
+            const j = jobs[i];
+            if (!o.ok) return errs.push(`${j.x.file.name}: ${o.e.message}`);
+            if (j.kind === "slot") {
+              (o.v.slots || []).forEach((s) => {
+                const slot = parseInt(s.slot),
+                  players = (s.players || []).map((p) => String(p).trim()).filter(Boolean);
+                if (slot >= 1 && players.length) newSlots.push({ slot, players });
+              });
+            } else {
+              (o.v.results || []).forEach((g) => {
+                const rank = parseInt(g.rank),
+                  players = (g.players || [])
+                    .map((p) => ({ name: String((p && p.name) || p || "").trim(), finishes: parseInt(p && p.finishes) || 0 }))
+                    .filter((p) => p.name);
+                if (rank >= 1 && players.length) groups.push({ rank, players });
+              });
+            }
+          });
+          if (newSlots.length) {
+            newSlots.forEach((n) => {
+              const k = S.slots.findIndex((s) => s.slot === n.slot);
+              if (k >= 0) S.slots[k] = n;
+              else S.slots.push(n);
+            });
+            S.slots.sort((a, b) => a.slot - b.slot);
+            wr(SLOT_KEY, S.slots);
+            S.slotImgs = [];
+          }
+          // one block per rank: keep the one with the most players
+          const byRank = new Map();
+          groups.forEach((g) => {
+            const o = byRank.get(g.rank);
+            if (!o || g.players.length > o.players.length) byRank.set(g.rank, g);
+          });
+          const merged = [...byRank.values()].sort((a, b) => a.rank - b.rank);
+          S.rows = merged.length ? matchRows(merged, S.slots) : [];
+          S.busy = false;
+          $("aiRun").disabled = false;
+          thumbs();
+          review();
+          rawView();
+          if (errs.length) log("Some screenshots failed:\n" + errs.join("\n"), true);
+          else if (!merged.length) log("No team results were found in the result screenshots.", true);
+          else log("Done. Check the table below, fix anything that looks wrong, then add it to the Points Table.");
+        }
+
+        function apply() {
+          const rows = S.rows.filter((r) => r.slot !== "" || (r.team || "").trim());
+          const use = rows.filter((r) => parseInt(r.rank) >= 1 && (r.team || "").trim());
+          if (!use.length) return toast("Nothing to add. Match at least one team to a slot first.");
+          const skipped = S.rows.length - use.length;
+          let idx;
+          if (S.target === "new") idx = nm;
+          else {
+            idx = +S.target;
+            if (!matchEmpty(idx) && !confirm(`Match ${idx + 1} already has results. Replace the results of the ${use.length} teams found here?`)) return;
+          }
+          if (idx >= nm) nm = idx + 1;
+          use.forEach((r) => {
+            const name = r.team.trim();
+            let tm = teams.find((t) => String(t.name || "").trim().toLowerCase() === name.toLowerCase());
+            if (!tm) {
+              tm = { name, m: [] };
+              teams.push(tm);
+            }
+            while (tm.m.length < nm) tm.m.push({ p: "", k: "", a: "" });
+            const old = tm.m[idx] || {};
+            tm.m[idx] = { p: String(parseInt(r.rank)), k: String(parseInt(r.kills) || 0), a: old.a || "" };
+          });
+          teams.forEach((t) => {
+            while (t.m.length < nm) t.m.push({ p: "", k: "", a: "" });
+          });
+          cur = idx;
+          S.rows = [];
+          S.resImgs = [];
+          S.raw = [];
+          S.target = null;
+          thumbs();
+          review();
+          rawView();
+          log("");
+          setPage("pts");
+          toast(`Added ${use.length} teams to Match ${idx + 1}${skipped ? ` (${skipped} unmatched row${skipped === 1 ? "" : "s"} skipped)` : ""}.`);
+        }
+
+        /* ---------- events ---------- */
+        function bind() {
+          const c = S.cfg;
+          $("aiKey").value = c.key || "";
+          $("aiRemember").checked = !!c.remember;
+          $("aiModel").value = c.model;
+          $("aiEndpoint").value = c.endpoint;
+          const persist = () => {
+            const o = { endpoint: c.endpoint, model: c.model, remember: c.remember, key: c.remember ? c.key : "" };
+            wr(CFG_KEY, o);
+          };
+          $("aiKey").oninput = (e) => ((c.key = e.target.value), persist());
+          $("aiRemember").onchange = (e) => ((c.remember = e.target.checked), persist());
+          $("aiModel").oninput = (e) => ((c.model = e.target.value.trim() || DEF.model), persist());
+          $("aiEndpoint").oninput = (e) => ((c.endpoint = e.target.value.trim() || DEF.endpoint), persist());
+          [
+            ["aiSlotZone", "aiSlotFile", "slot"],
+            ["aiResZone", "aiResFile", "res"],
+          ].forEach(([z2, f, kind]) => {
+            const zone = $(z2);
+            $(f).onchange = (e) => {
+              addFiles(kind, e.target.files);
+              e.target.value = "";
+            };
+            zone.ondragover = (e) => (e.preventDefault(), zone.classList.add("over"));
+            zone.ondragleave = () => zone.classList.remove("over");
+            zone.ondrop = (e) => {
+              e.preventDefault();
+              zone.classList.remove("over");
+              addFiles(kind, e.dataTransfer.files);
+            };
+          });
+          $("aiPanel").addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            if (b.dataset.k) {
+              (b.dataset.k === "slot" ? S.slotImgs : S.resImgs).splice(+b.dataset.i, 1);
+              thumbs();
+            } else if (b.id === "aiSlotClear") {
+              S.slots = [];
+              wr(SLOT_KEY, []);
+              thumbs();
+            } else if (b.dataset.del != null) {
+              S.rows.splice(+b.dataset.del, 1);
+              review();
+            }
+          });
+          $("aiRun").onclick = run;
+          $("aiTest").onclick = async () => {
+            const el = $("aiTestLog");
+            el.classList.remove("err");
+            el.textContent = "Testing…";
+            $("aiTest").disabled = true;
+            try {
+              const t = await askAI("", "Reply with the single word: ok");
+              el.textContent = "Connected. Model replied: " + String(t).trim().slice(0, 80);
+            } catch (e) {
+              el.classList.add("err");
+              el.textContent = e.message;
+            }
+            $("aiTest").disabled = false;
+          };
+          $("aiApply").onclick = apply;
+          $("aiTarget").onchange = (e) => (S.target = e.target.value);
+          $("aiRows").addEventListener("input", (e) => {
+            const d = e.target.dataset,
+              r = S.rows[d.i];
+            if (!r || d.f === "slot") return;
+            r[d.f] = e.target.value;
+          });
+          $("aiRows").addEventListener("change", (e) => {
+            const d = e.target.dataset,
+              r = S.rows[d.i];
+            if (!r) return;
+            if (d.f === "slot") {
+              r.slot = e.target.value;
+              r.team = r.slot ? teamFor(r.slot) : "";
+              r.conf = r.slot ? "ok" : "none";
+              review();
+            } else if (d.f === "rank") review();
+          });
+        }
+        bind();
+        thumbs();
+        window.aiEditor = function () {
+          thumbs();
+          review();
+          rawView();
+          if (!S.cfg.key) $("aiCfgBox").open = true;
+        };
+        if (page === "ai") window.aiEditor();
       })();
     </script>
   </body>
