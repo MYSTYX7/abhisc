@@ -7,26 +7,9 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>BGMI Points Table Generator</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700&family=Anton&family=Oswald&family=Teko&family=Russo+One&family=Orbitron&family=Audiowide&family=Black+Ops+One&family=Bungee&family=Staatliches&family=Permanent+Marker&family=Righteous&family=Cinzel+Decorative&family=MedievalSharp&family=Uncial+Antiqua&family=Metamorphous&family=Press+Start+2P&family=Saira+Stencil+One&family=Zen+Dots&family=Goldman&family=Wallpoet&family=Silkscreen&family=Tourney&family=Bruno+Ace&family=Michroma&family=Rubik+Glitch&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&family=Chakra+Petch:wght@700&family=Exo+2:wght@800&family=Bangers&family=Squada+One&family=Racing+Sans+One&family=Big+Shoulders+Display:wght@800&family=Fjalla+One&family=League+Gothic&family=Alfa+Slab+One&family=Monoton&family=Faster+One&family=Gugi&family=Quantico:wght@700&family=Aldrich&family=Krona+One&family=Pirata+One&family=UnifrakturCook:wght@700&family=Bungee+Inline&family=Stalinist+One&family=Iceland&family=Sarpanch:wght@800&family=Oxanium:wght@800&family=Lilita+One&family=Luckiest+Guy&family=Bowlby+One&family=Black+Han+Sans&family=Rubik+Mono+One&family=Nosifer&family=Creepster&family=Saira+Condensed:wght@800&family=Barlow+Condensed:wght@800&family=Kanit:wght@800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=Patrick+Hand&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700&family=Teko&family=Rajdhani:wght@700&family=Inter:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700;800&family=Patrick+Hand&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
@@ -2098,7 +2081,47 @@
         padding: 8px 10px;
       }
 
-      /* match tabs */
+      /* match tabs: Delete sits beside +Match */
+      .tabrow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin: 12px 0 10px;
+      }
+      .tabrow .tabs {
+        display: contents;
+      }
+      #delM {
+        padding: 6px 13px;
+        border-radius: 999px;
+        font-size: 12.5px;
+      }
+      #delM:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .addrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .addrow .cnt {
+        flex: none;
+        white-space: nowrap;
+      }
+      #addT {
+        flex: 1;
+        min-width: 0;
+        border-style: dashed;
+        background: transparent;
+        color: var(--mut);
+      }
+      #addT:hover {
+        color: var(--tx);
+        border-color: var(--ac);
+      }
       .tabs {
         gap: 6px;
         margin: 12px 0 10px;
@@ -4059,6 +4082,619 @@
           transform-origin: top left;
         }
       }
+
+      /* ===================== UX layer: feedback, safety, accessibility ===================== */
+      .nav button:active,
+      button:active {
+        transform: translateY(1px);
+      }
+      button {
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          color 0.15s,
+          transform 0.08s;
+      }
+      button:disabled,
+      button[aria-busy="true"] {
+        opacity: 0.55;
+        cursor: progress;
+      }
+      .nav button:focus-visible,
+      .panel summary:focus-visible {
+        outline: 2px solid var(--ac2);
+        outline-offset: 2px;
+        border-radius: 8px;
+      }
+      /* destructive actions read as destructive */
+      #reset,
+      #resetAll,
+      #slClear,
+      #scClear,
+      #tpClr,
+      #tqClr,
+      #delM {
+        color: #ff9b8f;
+        border-color: rgba(255, 110, 90, 0.35);
+        background: rgba(255, 90, 70, 0.07);
+      }
+      #reset:hover,
+      #resetAll:hover,
+      #slClear:hover,
+      #scClear:hover,
+      #tpClr:hover,
+      #tqClr:hover,
+      #delM:hover {
+        background: rgba(255, 90, 70, 0.18);
+        border-color: rgba(255, 110, 90, 0.7);
+      }
+      /* editor toolbar: expand / collapse all sections */
+      .uxbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: -2px 0 6px;
+        font: 500 12px Inter, sans-serif;
+        color: var(--mut);
+      }
+      .uxbar button {
+        padding: 4px 10px;
+        font: 600 11.5px Inter, sans-serif;
+        border-radius: 999px;
+        background: transparent;
+      }
+      .uxbar .kbd,
+      .kbd {
+        font: 600 11px Inter, sans-serif;
+        padding: 2px 6px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        background: var(--field);
+        color: var(--mut);
+        white-space: nowrap;
+      }
+      /* toast */
+      #uxToast {
+        position: fixed;
+        left: 50%;
+        bottom: max(20px, env(safe-area-inset-bottom, 0px));
+        transform: translate(-50%, 16px);
+        z-index: 60;
+        max-width: min(92vw, 420px);
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: #1a1f2a;
+        color: var(--tx);
+        font: 600 13px Inter, sans-serif;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      #uxToast.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      /* mobile: jump to preview */
+      #uxJump {
+        display: none;
+      }
+      @media (max-width: 960px) {
+        #uxJump {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          position: fixed;
+          right: 14px;
+          bottom: max(76px, calc(env(safe-area-inset-bottom, 0px) + 76px));
+          z-index: 30;
+          padding: 10px 16px;
+          border-radius: 999px;
+          background: var(--ac);
+          border-color: var(--ac);
+          color: #1a0903;
+          font: 700 13px Inter, sans-serif;
+          box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+        }
+        .nav {
+          padding-left: 12px;
+          padding-right: 12px;
+        }
+        .brand {
+          display: none;
+        }
+        input,
+        select,
+        textarea {
+          font-size: 16px;
+        }
+        .acts:has(#gen) {
+          bottom: -12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+
+      /* ===================== Form clarity layer ===================== */
+      /* section cards: clear header, subtitle, accent when open */
+      .panel details.grp {
+        padding: 0 14px 16px;
+        overflow: hidden;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .panel details.grp[open] {
+        border-color: #2f3a4f;
+        background: rgba(255, 255, 255, 0.028);
+        box-shadow: inset 3px 0 0 var(--ac);
+      }
+      .panel details.grp > summary.gs {
+        margin: 0 -14px 4px;
+        padding: 13px 14px;
+        flex-wrap: wrap;
+        row-gap: 0;
+        border-radius: 0;
+      }
+      .panel details.grp[open] > summary.gs {
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 8px;
+      }
+      .panel summary[data-sub]::after {
+        content: attr(data-sub);
+        flex: 1 0 100%;
+        order: 3;
+        padding-left: 17px;
+        margin-top: 2px;
+        font: 500 11.5px Inter, sans-serif;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--mut);
+      }
+      /* sub-headings that chunk long forms */
+      .subhd {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 22px 0 2px;
+        font: 700 10.5px Inter, sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ac2);
+      }
+      .subtog {
+        cursor: pointer;
+        user-select: none;
+      }
+      .subtog::before {
+        content: "\25B8";
+        font-size: 11px;
+        width: 10px;
+      }
+      .subtog.open::before {
+        content: "\25BE";
+      }
+      .subtog:hover,
+      .subtog:focus-visible {
+        color: var(--tx);
+        outline: none;
+      }
+      /* Points system: same look as the collapsible section headings above */
+      .panel details.subsec.subsec,
+      .panel details.subsec.subsec[open] {
+        margin-top: 22px;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+      .panel details.subsec.subsec > summary {
+        padding: 0;
+        flex-wrap: nowrap;
+        font: 700 10.5px Inter, sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ac2);
+      }
+      .panel details.subsec.subsec > summary:hover {
+        color: var(--tx);
+      }
+      .panel details.subsec.subsec > summary::before {
+        content: "\25B8";
+        width: 10px;
+        height: auto;
+        border: 0;
+        font-size: 11px;
+        transform: none;
+      }
+      .panel details.subsec.subsec[open] > summary::before {
+        content: "\25BE";
+        transform: none;
+      }
+      .panel details.subsec.subsec > summary[data-sub]::after,
+      .panel details.subsec.subsec > summary::after {
+        content: "";
+        flex: 1;
+        order: 0;
+        height: 1px;
+        padding: 0;
+        margin: 0;
+        background: var(--line);
+      }
+      .panel:not(.sf-active) .sec-hid {
+        display: none !important;
+      }
+      .subhd::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+      .subhd:first-of-type {
+        margin-top: 8px;
+      }
+      /* labels: name + quiet qualifier */
+      .panel label {
+        color: #c4cbd9;
+        margin: 14px 0 6px;
+      }
+      .panel label .lh {
+        font-style: normal;
+        font-weight: 500;
+        color: var(--mut);
+        margin-left: 6px;
+      }
+      .panel label .lh::before {
+        content: "· ";
+      }
+      .panel label[for]:has(+ input:required)::after,
+      .panel label.req::after {
+        content: " *";
+        color: var(--ac2);
+      }
+      /* inputs: consistent height, clearer placeholder, selects readable */
+      .panel input::placeholder,
+      .panel textarea::placeholder {
+        color: #5b6579;
+        font-style: normal;
+      }
+      .panel input:not([type="checkbox"]):not([type="range"]):not([type="file"]),
+      .panel select {
+        min-height: 40px;
+      }
+      .panel textarea {
+        resize: vertical;
+        min-height: 64px;
+        line-height: 1.5;
+      }
+      .panel select option,
+      .panel select optgroup {
+        background: #11141b;
+        color: var(--tx);
+      }
+      .panel .fr input[type="number"] {
+        padding-right: 26px !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ctext x='1' y='12' font-family='Arial' font-size='11' fill='%238b94a7'%3E%25%3C/text%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 8px center;
+      }
+      .panel .fr input[type="number"]:focus {
+        background-color: var(--field);
+      }
+      .panel input[type="file"] {
+        width: 100%;
+        border-style: dashed;
+        background: rgba(255, 255, 255, 0.015);
+        cursor: pointer;
+      }
+      .panel input[type="file"]:hover {
+        border-color: var(--ac2);
+        background: rgba(255, 138, 61, 0.05);
+      }
+      /* toggle switches replace tiny checkboxes */
+      .panel label:has(> input[type="checkbox"]) {
+        display: flex !important;
+        align-items: center;
+        gap: 12px;
+        width: auto;
+        max-width: 100%;
+        white-space: normal;
+        padding: 9px 12px;
+        margin: 10px 0 4px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--field);
+        color: var(--tx);
+        font-size: 12.5px;
+        line-height: 1.35;
+        transition: border-color 0.15s;
+      }
+      .panel label:has(> input[type="checkbox"]):hover {
+        border-color: #37425a;
+      }
+      .panel label:has(> input[type="checkbox"]:checked) {
+        border-color: rgba(255, 90, 31, 0.4);
+      }
+      .panel input[type="checkbox"] {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        height: 20px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 999px;
+        background: #2a3240;
+        position: relative;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .panel input[type="checkbox"]::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #cfd6e4;
+        transition: transform 0.15s, background 0.15s;
+      }
+      .panel input[type="checkbox"]:checked {
+        background: var(--ac);
+      }
+      .panel input[type="checkbox"]:checked::after {
+        transform: translateX(14px);
+        background: #fff;
+      }
+      .panel input[type="checkbox"]:focus-visible {
+        box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.3);
+      }
+      /* two-column toggle pairs shouldn't stretch awkwardly */
+      .two > label:has(> input[type="checkbox"]) {
+        margin-top: 10px;
+      }
+      /* collapsible help text */
+      .tipbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 10px 0 0;
+        padding: 3px 10px 3px 8px;
+        border-radius: 999px;
+        background: transparent;
+        border: 1px dashed var(--line);
+        color: var(--mut);
+        font: 600 11.5px Inter, sans-serif;
+      }
+      .tipbtn:hover {
+        color: var(--tx);
+        border-color: #37425a;
+        background: transparent;
+      }
+      .tipbtn[aria-expanded="true"] {
+        color: var(--ac2);
+        border-style: solid;
+      }
+      p.hint.tip {
+        display: none;
+        margin: 8px 0 0;
+        padding: 9px 12px;
+        border-left: 3px solid var(--ac2);
+        border-radius: 0 8px 8px 0;
+        background: rgba(255, 138, 61, 0.06);
+        color: #b8c0d0;
+      }
+      p.hint.tip.show {
+        display: block;
+      }
+      /* lists of repeated rows: calmer, aligned */
+      .lblrow {
+        margin-top: 18px;
+      }
+      .cnt {
+        background: rgba(255, 138, 61, 0.14);
+        color: var(--ac2);
+        border-radius: 999px;
+        padding: 1px 9px;
+        font: 700 11px Inter, sans-serif;
+      }
+      .tools {
+        padding-top: 4px;
+      }
+      /* collapsed nested panels look like quiet disclosure rows */
+      .panel details:not(.grp) {
+        margin-top: 12px;
+        padding: 0 12px;
+      }
+      .panel details:not(.grp)[open] {
+        padding-bottom: 14px;
+        border-color: #2f3a4f;
+      }
+      .panel details:not(.grp) > summary {
+        padding: 11px 0;
+      }
+
+      .panel details.grp:not([open]) {
+        padding-bottom: 0;
+      }
+      .panel details.grp:not([open]) > summary.gs {
+        margin-bottom: 0;
+      }
+      .panel .fr input::-webkit-calendar-picker-indicator {
+        display: none !important;
+      }
+      .fr {
+        grid-template-columns: minmax(0, 1fr) 124px 78px;
+      }
+      .panel .fr input[type="number"] {
+        padding-right: 22px !important;
+        padding-left: 10px !important;
+      }
+
+      .panel input[type="number"]::-webkit-inner-spin-button,
+      .panel input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none !important;
+        display: none !important;
+        margin: 0;
+      }
+      .panel input[type="number"] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+      }
+
+      /* bottom notes: always centred, size follows the font-size control */
+      #poster[data-lay] .snote {
+        text-align: center;
+        font-size: calc(var(--nbase, 28px) * var(--nz, 1));
+      }
+      #poster[data-lay="royal"] .snote {
+        --nbase: 26px;
+      }
+      /* disclosure rows: title on the left, subtitle underneath */
+      .panel summary {
+        flex-wrap: wrap;
+        row-gap: 0;
+      }
+      .panel details:not(.grp) > summary[data-sub]::after {
+        padding-left: 17px;
+        margin-top: 1px;
+      }
+
+      /* tournament logo: sits in the existing top margin, adds no extra spacing */
+      #poster[data-lay="grand"],
+      #poster[data-lay="grand"][data-ntl] {
+        padding-top: 128px;
+      }
+      #poster[data-lay="grand"] > .tl {
+        top: 20px;
+        height: 96px;
+        max-width: 340px;
+      }
+
+      /* ===================== Workflow layer: search, undo, results entry ===================== */
+      .sf-hide {
+        display: none !important;
+      }
+      .sfwrap {
+        position: sticky;
+        top: 0;
+        z-index: 7;
+        margin: 0 -18px 8px;
+        padding: 8px 18px 10px;
+        background: linear-gradient(180deg, var(--panel) 82%, rgba(17, 20, 27, 0));
+      }
+      .panel #sfInput {
+        width: 100%;
+        padding-left: 38px;
+        background-color: var(--field);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b94a7' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: 13px center;
+      }
+      #sfEmpty {
+        margin: 14px 0;
+        padding: 14px;
+        text-align: center;
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        color: var(--mut);
+        font: 500 13px Inter, sans-serif;
+      }
+      .uxbar {
+        flex-wrap: wrap;
+      }
+      .uxgrp {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .uxbar button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .row input.dup {
+        border-color: #ff6b5a !important;
+        box-shadow: 0 0 0 2px rgba(255, 90, 70, 0.22);
+      }
+      .dupnote {
+        margin: 4px 0 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 110, 90, 0.4);
+        background: rgba(255, 90, 70, 0.09);
+        color: #ffb3a8;
+        font: 600 12px Inter, sans-serif;
+      }
+      .dupnote[hidden] {
+        display: none;
+      }
+      /* readability: slightly stronger placeholder and help text */
+      .panel input::placeholder,
+      .panel textarea::placeholder {
+        color: #7a859b;
+      }
+      .hint {
+        color: #9aa4b8;
+      }
+
+      body .panel .sf-hide.sf-hide.sf-hide {
+        display: none !important;
+      }
+      .uxbar .uxgrp button,
+      .uxbar > button {
+        padding: 4px 9px;
+      }
+
+      .sfwrap {
+        top: -18px;
+        padding-top: 10px;
+        background: linear-gradient(180deg, var(--panel) 85%, rgba(17, 20, 27, 0));
+      }
+
+      /* compact, readable repeated rows */
+      .row input,
+      .srow input,
+      .crow input {
+        min-height: 34px !important;
+        height: 34px;
+      }
+      .row .x,
+      .srow .x,
+      .crow .x,
+      .crow .ib {
+        height: 34px;
+        min-width: 0;
+        padding: 0;
+      }
+      .crow {
+        gap: 4px;
+        grid-template-columns:
+          minmax(0, 1fr) minmax(0, 1.1fr) 50px 50px minmax(0, 1.1fr)
+          26px 26px;
+      }
+      .crow input {
+        padding: 6px 6px !important;
+        font-size: 12.5px;
+      }
+      .row .hd,
+      .row.hd span {
+        white-space: nowrap;
+        overflow: hidden;
+        letter-spacing: 0.04em;
+      }
     </style>
   </head>
   <body>
@@ -4300,7 +4936,7 @@
               <button id="bgRm">Remove background image</button>
             </div>
           </details>
-          <details class="pts-only">
+          <details class="pts-only subsec">
             <summary>Points system and display</summary>
             <label>Placement points (1st, 2nd, 3rd and so on)</label
             ><input id="ppIn" value="10,6,5,4,3,2,1,1" />
@@ -4328,21 +4964,67 @@
         </details>
         <details class="grp pts-only" open>
           <summary class="gs">Match details</summary>
-          <div class="tabs" id="tabs"></div>
+          <div class="tabrow">
+            <div class="tabs" id="tabs"></div>
+            <button id="delM" type="button">Delete this match</button>
+          </div>
           <div class="row hd">
             <span></span><span style="text-align: left">Team name</span
-            ><span>Tag</span><span>Position</span><span>Kills</span
+            ><span>Tag</span><span title="Position">Pos.</span><span>Kills</span
             ><span>+/-</span><span></span>
           </div>
           <div id="rows"></div>
-          <label>Import team names (CSV or TXT)</label
-          ><input id="csv" type="file" accept=".csv,.txt,text/csv,text/plain" />
+          <div class="addrow">
+            <button id="addT" type="button">+ Add team</button>
+            <span class="cnt" id="teamCount" title="Number of teams">0</span>
+          </div>
+          <details>
+            <summary data-sub="Team, position and kills per line">
+              Paste results from a spreadsheet
+            </summary>
+            <textarea
+              id="resPaste"
+              rows="5"
+              placeholder="Team A&#9;1&#9;7&#10;Team B&#9;2&#9;5"
+              aria-label="Results, one team per line"
+            ></textarea>
+            <div class="acts">
+              <button id="resApply" type="button" class="pri">
+                Apply to this match
+              </button>
+            </div>
+            <p class="hint">
+              Copy rows from Excel or Google Sheets. Each line is team,
+              position, kills. Teams are matched by name. Lines with only
+              position and kills fill the teams in order.
+            </p>
+          </details>
+          <details>
+            <summary>Paste team names</summary>
+            <textarea
+            id="csvPaste"
+            rows="4"
+            placeholder="Team A&#10;Team B&#10;Team C"
+            aria-label="Team names, one per line"
+          ></textarea>
+          <div class="acts">
+            <button id="csvRep" type="button">Replace teams</button
+            ><button id="csvApp" type="button">Add to teams</button>
+          </div>
+          <p class="hint">
+            One team per line. You can also paste CSV lines like
+            name, tag, position, kills.
+          </p>
+          </details>
+          <details>
+            <summary>Import and export matches</summary>
           <label>Import saved matches (CSV or Excel)</label
           ><input
             id="matchesImport"
             type="file"
             accept=".csv,.xlsx,.xls,text/csv"
           />
+          <label>Export all matches</label>
           <div class="acts">
             <button id="exportCSV">Export matches to CSV</button
             ><button id="exportXLSX">Export matches to Excel</button>
@@ -4353,13 +5035,11 @@
             file to restore the match data.
           </p>
           <label style="display: flex; gap: 6px; align-items: center"
-            ><input id="csvAdd" type="checkbox" style="width: auto" /> Add to
-            existing teams instead of replacing</label
+            ><input id="csvAdd" type="checkbox" style="width: auto" /> When
+            importing saved matches, add to existing teams instead of
+            replacing</label
           >
-          <div class="acts">
-            <button id="addT">Add team</button
-            ><button id="delM">Delete this match</button>
-          </div>
+          </details>
           <p class="hint">
             Pick a match tab to enter its results and generate that match's
             table. The Overall tab adds up every match. Leave position empty if
@@ -4402,6 +5082,10 @@
           </p>
           <label for="tqNote">Bottom note (leave empty to hide it)</label
           ><textarea id="tqNote" rows="2"></textarea>
+          <label for="tqNz">Bottom note font size (%)</label>
+          <div class="fr" style="grid-template-columns: 1fr 84px">
+            <input id="tqNz" type="range" min="50" max="200" step="5" value="100" aria-label="Bottom note font size percent" /><input id="tqNzN" type="number" min="50" max="200" step="5" value="100" aria-label="Bottom note font size percent value" />
+          </div>
         </details>
         <details class="grp teams-only" open>
           <summary class="gs">Teams playing</summary>
@@ -4470,6 +5154,10 @@
           </p>
           <label for="tpNote">Bottom note (leave empty to hide it)</label
           ><textarea id="tpNote" rows="2"></textarea>
+          <label for="tpNz">Bottom note font size (%)</label>
+          <div class="fr" style="grid-template-columns: 1fr 84px">
+            <input id="tpNz" type="range" min="50" max="200" step="5" value="100" aria-label="Bottom note font size percent" /><input id="tpNzN" type="number" min="50" max="200" step="5" value="100" aria-label="Bottom note font size percent value" />
+          </div>
         </details>
         <details class="grp cert-only" open>
           <summary class="gs">Certificate</summary>
@@ -4617,6 +5305,10 @@
             rows="2"
             placeholder="e.g. Join the lobby 10 minutes before the start time"
           ></textarea>
+          <label for="slNz">Bottom note font size (%)</label>
+          <div class="fr" style="grid-template-columns: 1fr 84px">
+            <input id="slNz" type="range" min="50" max="200" step="5" value="100" aria-label="Bottom note font size percent" /><input id="slNzN" type="number" min="50" max="200" step="5" value="100" aria-label="Bottom note font size percent value" />
+          </div>
           <p class="hint">
             Slot numbers count up from the starting number, and changing it
             renumbers every row. You can also type over any slot number by hand,
@@ -4671,6 +5363,10 @@
           >
           <label for="scNote">Bottom note (leave empty to hide it)</label
           ><textarea id="scNote" rows="2"></textarea>
+          <label for="scNz">Bottom note font size (%)</label>
+          <div class="fr" style="grid-template-columns: 1fr 84px">
+            <input id="scNz" type="range" min="50" max="200" step="5" value="100" aria-label="Bottom note font size percent" /><input id="scNzN" type="number" min="50" max="200" step="5" value="100" aria-label="Bottom note font size percent value" />
+          </div>
           <p class="hint">
             Each row is Group, IDP time, Start time and Map. A new row copies
             the group of the row above it, and the copy button duplicates a
@@ -5165,6 +5861,9 @@
         $("tabs").innerHTML = t;
         lab();
         $("delM").style.display = cur === "all" ? "none" : "";
+        $("delM").disabled = nm < 2;
+        $("teamCount").textContent = teams.length + (teams.length === 1 ? " team" : " teams");
+        $("delM").title = nm < 2 ? "You need at least one match" : "";
         $("rows").innerHTML = teams
           .map((tm, i) => {
             const r = tm.m[cur] || { p: "", k: "", a: "" };
@@ -5205,9 +5904,26 @@
         teams.splice(+d, 1);
         editor();
       };
+      // after adding a row, put the cursor in it so you can type straight away
+      function focusNewRow(id) {
+        const last = $(id).lastElementChild;
+        const el = last && last.querySelector("input:not([type=file]):not([type=hidden])");
+        if (el) {
+          el.focus();
+          if (el.select) el.select();
+          el.scrollIntoView({ block: "nearest" });
+        }
+      }
       $("addT").onclick = () => {
         teams.push({ name: "Team " + (teams.length + 1), m: [] });
         editor();
+        const ins = $("rows").querySelectorAll('input[data-f="name"]');
+        const last = ins[ins.length - 1];
+        if (last) {
+          last.focus();
+          last.select();
+          last.scrollIntoView({ block: "nearest" });
+        }
       };
       $("delM").onclick = () => {
         if (nm < 2 || cur === "all") return;
@@ -5510,7 +6226,29 @@
         $("ft3").value = f3;
         $("forg").value = fo;
       }
+      /* Lazy Google Fonts: only the fonts a poster uses (or the dropdowns select) are fetched */
+      const FSPEC = {"Anton":"Anton","Oswald":"Oswald","Russo One":"Russo+One","Orbitron":"Orbitron","Audiowide":"Audiowide","Black Ops One":"Black+Ops+One","Bungee":"Bungee","Staatliches":"Staatliches","Permanent Marker":"Permanent+Marker","Righteous":"Righteous","Cinzel Decorative":"Cinzel+Decorative","MedievalSharp":"MedievalSharp","Uncial Antiqua":"Uncial+Antiqua","Metamorphous":"Metamorphous","Press Start 2P":"Press+Start+2P","Saira Stencil One":"Saira+Stencil+One","Zen Dots":"Zen+Dots","Goldman":"Goldman","Wallpoet":"Wallpoet","Silkscreen":"Silkscreen","Tourney":"Tourney","Bruno Ace":"Bruno+Ace","Michroma":"Michroma","Rubik Glitch":"Rubik+Glitch","Chakra Petch":"Chakra+Petch:wght@700","Exo 2":"Exo+2:wght@800","Bangers":"Bangers","Squada One":"Squada+One","Racing Sans One":"Racing+Sans+One","Big Shoulders Display":"Big+Shoulders+Display:wght@800","Fjalla One":"Fjalla+One","League Gothic":"League+Gothic","Alfa Slab One":"Alfa+Slab+One","Monoton":"Monoton","Faster One":"Faster+One","Gugi":"Gugi","Quantico":"Quantico:wght@700","Aldrich":"Aldrich","Krona One":"Krona+One","Pirata One":"Pirata+One","UnifrakturCook":"UnifrakturCook:wght@700","Bungee Inline":"Bungee+Inline","Stalinist One":"Stalinist+One","Iceland":"Iceland","Sarpanch":"Sarpanch:wght@800","Oxanium":"Oxanium:wght@800","Lilita One":"Lilita+One","Luckiest Guy":"Luckiest+Guy","Bowlby One":"Bowlby+One","Black Han Sans":"Black+Han+Sans","Rubik Mono One":"Rubik+Mono+One","Nosifer":"Nosifer","Creepster":"Creepster","Saira Condensed":"Saira+Condensed:wght@800","Barlow Condensed":"Barlow+Condensed:wght@800","Kanit":"Kanit:wght@800"};
+      const fontP = {};
+      function loadFont(n) {
+        if (!n || !FSPEC[n]) return Promise.resolve();
+        if (fontP[n]) return fontP[n];
+        return (fontP[n] = new Promise((res) => {
+          const l = document.createElement("link");
+          l.rel = "stylesheet";
+          l.href = "https://fonts.googleapis.com/css2?family=" + FSPEC[n] + "&display=swap";
+          const done = () => {
+            const t = setTimeout(res, 4000);
+            document.fonts.load("20px '" + n + "'").then(() => { clearTimeout(t); res(); }, res);
+          };
+          l.onload = done;
+          l.onerror = () => res();
+          document.head.appendChild(l);
+        }));
+      }
+      const loadUsedFonts = () => Promise.all([f1, f2, f3, fo].map(loadFont));
       function FS(P) {
+        const need = [f1, f2, f3, fo].filter((n) => FSPEC[n] && !fontP[n]);
+        if (need.length) loadUsedFonts().then(() => fit());
         const k = (n) => (FONTS.find((f) => f[0] === n) || [0, 1])[1];
         P.style.setProperty("--f1", `'${f1}',sans-serif`);
         P.style.setProperty("--k1", k(f1));
@@ -5621,11 +6359,9 @@
         o.push(c.trim());
         return o;
       }
-      $("csv").onchange = async (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
-        const rows = (await f.text())
-          .replace(/^\uFEFF/, "")
+      const importNames = (add) => {
+        const rows = $("csvPaste")
+          .value.replace(/^\uFEFF/, "")
           .split(/\r?\n/)
           .map((l) => l.trim())
           .filter(Boolean)
@@ -5646,10 +6382,15 @@
           );
           return;
         }
-        teams = $("csvAdd").checked ? teams.concat(nt) : nt;
-        e.target.value = "";
+        teams = add ? teams.concat(nt) : nt;
+        $("csvPaste").value = "";
         editor();
       };
+      $("csvRep").onclick = () => importNames(false);
+      $("csvApp").onclick = () => importNames(true);
+      function nzs(n) {
+        return n && +n !== 100 ? ` style="--nz:${+n / 100}"` : "";
+      }
       function matchRows() {
         const rows = [
           ["Team Name", "Tag", "Match", "Position", "Kills", "Adjustment"],
@@ -6447,7 +7188,9 @@
               (registrationError.message || "Unknown registration error");
           }
 
+          await loadUsedFonts();
           await document.fonts.ready;
+          fit();
 
           // qr-code-styling paints its canvas asynchronously. Wait until it is
           // present and has had a frame to finish drawing before html2canvas runs.
@@ -6644,7 +7387,7 @@
           t2 = t2h(),
           hd = esc(SL.title || ""),
           note = (SL.note || "").trim()
-            ? `<div class="snote">${esc(SL.note.trim()).replace(/\n/g, "<br>")}</div>`
+            ? `<div class="snote"${nzs(SL.nz)}>${esc(SL.note.trim()).replace(/\n/g, "<br>")}</div>`
             : "";
         const tn = (t) =>
           `<span class="tn" style="font-size:${fs(t.name || "") * teamNameScale}px">${esc(t.name || "")}</span>`;
@@ -6750,7 +7493,7 @@
           tag = esc((TP.tag || "").trim()),
           big = esc(TP.title || "");
         const note = (TP.note || "").trim()
-          ? `<div class="snote">${esc(TP.note.trim()).replace(/\n/g, "<br>")}</div>`
+          ? `<div class="snote"${nzs(TP.nz)}>${esc(TP.note.trim()).replace(/\n/g, "<br>")}</div>`
           : "";
         const T12 = `<div class="t1">${t1}</div><div class="t2">${t2}</div>`;
         const tile = (t) => {
@@ -6827,6 +7570,7 @@
         $("tpTag").value = TP.tag;
         $("tpTitle").value = TP.title;
         $("tpNote").value = TP.note || "";
+        $("tpNz").value = $("tpNzN").value = TP.nz || 100;
         $("tpNames").checked = !!TP.names;
         $("tpSide").checked = !!TP.side;
         $("tpSize").value = TP.size || 88;
@@ -6904,6 +7648,7 @@
       $("tpAdd").onclick = () => {
         TP.teams.push({ name: "Team " + (TP.teams.length + 1), logo: "" });
         teamsEditor();
+        focusNewRow("tpRows");
       };
       $("tpBulkBtn").onclick = () => $("tpBulk").click();
       $("tpBulk").onchange = async (e) => {
@@ -6939,7 +7684,7 @@
           t2 = t2h(),
           tag = esc((TQ.tag || "").trim());
         const note = (TQ.note || "").trim()
-          ? `<div class="snote">${esc(TQ.note.trim()).replace(/\n/g, "<br>")}</div>`
+          ? `<div class="snote"${nzs(TQ.nz)}>${esc(TQ.note.trim()).replace(/\n/g, "<br>")}</div>`
           : "";
         const T12 = `<div class="t1">${t1}</div><div class="t2">${t2}</div>`;
         const cards = TQ.items
@@ -6972,9 +7717,12 @@
         $("tqTag").value = TQ.tag;
         $("tqStat").value = TQ.stat;
         $("tqNote").value = TQ.note || "";
+        $("tqNz").value = $("tqNzN").value = TQ.nz || 100;
         $("tqAlt").checked = !!TQ.alt;
         $("tqRank").checked = !!TQ.rank;
         $("tqCount").textContent = TQ.items.length;
+        $("tqAdd").disabled = TQ.items.length >= 8;
+        $("tqAdd").title = TQ.items.length >= 8 ? "Maximum 8 players" : "";
         $("tqRows").innerHTML = TQ.items
           .map(
             (q, i) =>
@@ -7039,6 +7787,7 @@
           img: "",
         });
         topEditor();
+        focusNewRow("tqRows");
       };
       $("tqImp").onclick = () => {
         const n = Math.max(1, TQ.items.length),
@@ -7069,6 +7818,7 @@
         segSync();
         $("slTitle").value = SL.title;
         $("slNote").value = SL.note || "";
+        $("slNz").value = $("slNzN").value = SL.nz || 100;
         $("slCount").textContent = SL.teams.length;
         $("slRows").innerHTML = SL.teams
           .map(
@@ -7126,6 +7876,7 @@
       $("slAdd").onclick = () => {
         SL.teams.push({ n: nextSlot(), name: "Team " + (SL.teams.length + 1) });
         slotEditor();
+        focusNewRow("slRows");
       };
       $("slClear").onclick = () => {
         SL.teams = [];
@@ -7530,7 +8281,7 @@
         const c = (x, k = "") =>
           `<div class="c ${k}"><b></b><span>${x}</span></div>`;
         const note = (SC.note || "").trim()
-          ? `<div class="snote">${esc(SC.note.trim()).replace(/\n/g, "<br>")}</div>`
+          ? `<div class="snote"${nzs(SC.nz)}>${esc(SC.note.trim()).replace(/\n/g, "<br>")}</div>`
           : "";
         const T12 = `<div class="t1">${t1}</div><div class="t2">${t2}</div>`;
         const hd = esc((SC.title || "").trim()),
@@ -7627,6 +8378,7 @@
       function schedEditor() {
         SC.heads.forEach((h, i) => ($("scH" + i).value = h));
         $("scNote").value = SC.note || "";
+        $("scNz").value = $("scNzN").value = SC.nz || 100;
         $("scTitle").value = SC.title == null ? "" : SC.title;
         $("scMerge").checked = SC.merge !== false;
         $("scDate").checked = SC.showDate !== false;
@@ -7706,12 +8458,712 @@
           map: "",
         });
         schedEditor();
+        focusNewRow("scRows");
       };
       $("scClear").onclick = () => {
         SC.rows = [];
         schedEditor();
       };
+      [["sl", () => SL], ["sc", () => SC], ["tp", () => TP], ["tq", () => TQ]].forEach(
+        ([k, get]) => {
+          const r = $(k + "Nz"),
+            n = $(k + "NzN");
+          const set = (v) => {
+            v = Math.min(200, Math.max(50, +v || 100));
+            get().nz = v;
+            r.value = n.value = v;
+            poster();
+          };
+          r.oninput = () => set(r.value);
+          n.onchange = () => set(n.value);
+        },
+      );
       setPage(page);
+      /* ---------- UX layer ---------- */
+      (function () {
+        try {
+          const $q = (s, r = document) => r.querySelector(s);
+          const panel = $q(".app > .panel");
+          /* toast */
+          const t = document.createElement("div");
+          t.id = "uxToast";
+          t.setAttribute("role", "status");
+          t.setAttribute("aria-live", "polite");
+          document.body.appendChild(t);
+          let tt;
+          const toast = (m) => {
+            t.textContent = m;
+            t.classList.add("on");
+            clearTimeout(tt);
+            tt = setTimeout(() => t.classList.remove("on"), 2200);
+          };
+          window.uxToast = toast;
+
+          /* nav: proper tab semantics + arrow keys + keep active tab visible */
+          const nav = $q(".nav");
+          const tabs = () => [...nav.querySelectorAll("button[role=tab]")];
+          const syncTabs = () => {
+            tabs().forEach((b) => {
+              const on = b.classList.contains("on");
+              b.setAttribute("aria-selected", on);
+              b.tabIndex = on ? 0 : -1;
+              if (on)
+                b.scrollIntoView({
+                  inline: "center",
+                  block: "nearest",
+                  behavior: "smooth",
+                });
+            });
+          };
+          new MutationObserver(syncTabs).observe(nav, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["class"],
+          });
+          syncTabs();
+          nav.addEventListener("keydown", (e) => {
+            const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            const list = tabs();
+            let i = list.indexOf(document.activeElement);
+            if (e.key === "Home") i = 0;
+            else if (e.key === "End") i = list.length - 1;
+            else if (k && i > -1) i = (i + k + list.length) % list.length;
+            else return;
+            e.preventDefault();
+            list[i].focus();
+            list[i].click();
+          });
+
+          /* expand / collapse all sections */
+          const h2 = $q("h2", panel);
+          const bar = document.createElement("div");
+          bar.className = "uxbar";
+          bar.innerHTML =
+            '<span><span class="kbd">Ctrl/&#8984; + Enter</span> generate</span><button type="button" id="uxFold">Collapse all</button>';
+          h2.after(bar);
+          const fold = $q("#uxFold");
+          fold.onclick = () => {
+            const ds = [...panel.querySelectorAll("details.grp")].filter(
+              (d) => d.offsetParent !== null,
+            );
+            const anyOpen = ds.some((d) => d.open);
+            ds.forEach((d) => (d.open = !anyOpen));
+            fold.textContent = anyOpen ? "Expand all" : "Collapse all";
+          };
+
+          /* confirm before destructive actions */
+          const ask = {
+            reset: "Clear all results from every match?",
+            resetAll: "Reset all settings? This cannot be undone.",
+            slClear: "Clear the whole slot list?",
+            scClear: "Clear all schedule rows?",
+            tpClr: "Remove every team logo?",
+            tqClr: "Remove every player photo?",
+            delM: "Delete this match?",
+          };
+          document.addEventListener(
+            "click",
+            (e) => {
+              const b = e.target.closest("button");
+              if (b && ask[b.id] && !confirm(ask[b.id])) {
+                e.stopImmediatePropagation();
+                e.preventDefault();
+              }
+            },
+            true,
+          );
+
+          /* confirmation toasts */
+          document.addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            if (b.id === "prjSave") toast("Project saved in this browser");
+            if (b.id === "cp") toast("Image copied");
+          });
+          const dl = $q("#dl");
+          if (dl) dl.addEventListener("click", () => toast("Download started"));
+
+          /* warn before leaving only if uploaded images would be lost (everything else autosaves) */
+          addEventListener("beforeunload", (e) => {
+            try {
+              const imgs =
+                TLOGO ||
+                bgImg ||
+                (CE && CE.logo) ||
+                TP.teams.some((t) => t.logo) ||
+                TQ.items.some((q) => q.img) ||
+                (typeof LOGO0 !== "undefined" && LOGO !== LOGO0);
+              if (imgs) {
+                e.preventDefault();
+                e.returnValue = "";
+              }
+            } catch (_) {}
+          });
+
+          /* mobile: jump to preview */
+          const j = document.createElement("button");
+          j.id = "uxJump";
+          j.type = "button";
+          j.innerHTML = "Preview &#8595;";
+          j.onclick = () =>
+            $q("#pv").scrollIntoView({ behavior: "smooth", block: "start" });
+          document.body.appendChild(j);
+          const pv = $q("#pv");
+          new IntersectionObserver(
+            ([en]) => (j.style.display = en.isIntersecting ? "none" : ""),
+            { threshold: 0.15 },
+          ).observe(pv);
+
+          /* generate button: announce shortcut */
+          const g = $q("#gen");
+          g.title = "Shortcut: Ctrl/Cmd + Enter";
+          g.setAttribute("aria-keyshortcuts", "Control+Enter Meta+Enter");
+        } catch (err) {
+          console.error("UX layer failed", err);
+        }
+      })();
+      /* ---------- Form clarity layer ---------- */
+      (function () {
+        try {
+          const panel = document.querySelector(".app > .panel");
+          const norm = (t) => t.replace(/\s+/g, " ").trim();
+
+          /* 1. one-line subtitles under section headers */
+          const subs = {
+            "Saved projects": "Save and reopen your work",
+            "Match details": "Teams, positions and kills per match",
+            "Top players": "Photos, names and stats",
+            "Teams playing": "Logos and layout",
+            Certificate: "Team, results, message and QR",
+            "Slot list": "Slot numbers and team names",
+            Schedule: "Groups, times and maps",
+          };
+          const gsubs = {
+            "Points table details": "Titles, branding and design",
+            "Top players details": "Titles, branding and design",
+            "Teams playing details": "Titles, branding and design",
+            "Slot list details": "Titles, branding and design",
+            "Schedule details": "Titles, branding and design",
+            "Certificate details": "Titles, branding and design",
+          };
+          const nested = {
+            "Logo size and position": "Resize and move each logo",
+            Background: "Image behind the poster",
+            "Points system and display": "Scoring rules, qualified teams",
+            "Paste team names": "One name per line",
+            "Import and export matches": "CSV or Excel backup",
+          };
+          const setSubs = () =>
+            panel.querySelectorAll("summary").forEach((s) => {
+              const k = norm(s.textContent);
+              const v = subs[k] || gsubs[k] || nested[k];
+              if (v) s.dataset.sub = v;
+            });
+          setSubs();
+          const gt = document.getElementById("gtitle");
+          if (gt)
+            new MutationObserver(() => {
+              gt.dataset.sub = gsubs[norm(gt.textContent)] || "Titles, branding and design";
+            }).observe(gt, { childList: true, characterData: true, subtree: true });
+          if (gt) gt.dataset.sub = gsubs[norm(gt.textContent)] || "Titles, branding and design";
+
+          /* 2. chunk long forms with sub-headings (before label text is reshaped) */
+          const heads = [
+            ["Organizer", "Titles & text"],
+            ["YouTube handle", "Social handles"],
+            ["Logo", "Logos"],
+            ["Design", "Look & style"],
+            ["Fill from Points Table", "Quick fill"],
+            ["Team Kills", "Results"],
+            ["Certificate title", "Title & team"],
+            ["Position", "Position, logo & message"],
+            ["Date", "Date & verification"],
+            ["Tag text", "Header"],
+          ];
+          panel.querySelectorAll("details.grp").forEach((g) => {
+            const seen = new Set();
+            [...g.querySelectorAll(":scope > label")].forEach((l) => {
+              const t = norm(l.textContent);
+              const h = heads.find(
+                (x) => !seen.has(x[1]) && (t === x[0] || t.startsWith(x[0] + " (") || (x[0].length > 5 && t.startsWith(x[0]))),
+              );
+              if (!h) return;
+              seen.add(h[1]);
+              const d = document.createElement("div");
+              d.className = "subhd";
+              d.textContent = h[1];
+              l.before(d);
+            });
+          });
+
+          /* 3. labels: "Name (a, b, c)" -> Name + quiet qualifier */
+          panel.querySelectorAll("label").forEach((l) => {
+            if (l.children.length) return;
+            const m = norm(l.textContent).match(/^(.+?)\s*\(([^)]{3,60})\)\s*$/);
+            if (!m) return;
+            l.textContent = m[1];
+            const q = document.createElement("span");
+            q.className = "lh";
+            q.textContent = m[2];
+            l.appendChild(q);
+          });
+
+          /* 4. helpful placeholders for the main text fields */
+          const ph = {
+            org: "e.g. Orthus Esports",
+            t1: "e.g. Invitational Season 1",
+            t2: "e.g. Grand Finals",
+            yt: "channel handle, no @",
+            ig: "username, no @",
+            dc: "server or username",
+            ceName: "Team name",
+            ceRank: "e.g. 1st",
+            prjName: "Project name",
+          };
+          Object.keys(ph).forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && !el.placeholder) el.placeholder = ph[id];
+          });
+
+          /* 5. long help text becomes an optional tip */
+          panel.querySelectorAll("p.hint").forEach((p) => {
+            if (norm(p.textContent).length < 70 || p.style.margin === "0px 0px 8px") return;
+            p.classList.add("tip");
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "tipbtn";
+            b.setAttribute("aria-expanded", "false");
+            b.innerHTML = "&#9432; How this works";
+            b.onclick = () => {
+              const on = p.classList.toggle("show");
+              b.setAttribute("aria-expanded", on);
+              b.innerHTML = on ? "&#9432; Hide tip" : "&#9432; How this works";
+            };
+            p.before(b);
+          });
+        } catch (err) {
+          console.error("Form clarity layer failed", err);
+        }
+      })();
+      /* ---------- Workflow layer ---------- */
+      (function () {
+        try {
+          const $q = (s, r = document) => r.querySelector(s);
+          const panel = $q(".app > .panel");
+          const toast = (m) => window.uxToast && window.uxToast(m);
+
+          /* ===== A. Faster results entry ===== */
+          const rowsEl = $("rows");
+          // Enter moves to the same column in the next row (Shift+Enter: previous row)
+          rowsEl.addEventListener("keydown", (e) => {
+            if (e.key !== "Enter" || e.isComposing) return;
+            const t = e.target;
+            if (t.tagName !== "INPUT" || !t.dataset.f) return;
+            e.preventDefault();
+            const list = [
+              ...rowsEl.querySelectorAll(`input[data-f="${t.dataset.f}"]:not(:disabled)`),
+            ];
+            let i = list.indexOf(t) + (e.shiftKey ? -1 : 1);
+            let next = list[i];
+            if (!next && !e.shiftKey && t.dataset.f === "p")
+              next = rowsEl.querySelector('input[data-f="k"]:not(:disabled)');
+            if (next) {
+              next.focus();
+              next.select();
+            }
+          });
+
+          // duplicate / out-of-range position check
+          const note = document.createElement("div");
+          note.id = "dupNote";
+          note.className = "dupnote";
+          note.hidden = true;
+          note.setAttribute("role", "alert");
+          rowsEl.after(note);
+          const markDups = () => {
+            const ins = [...rowsEl.querySelectorAll('input[data-f="p"]')];
+            ins.forEach((i) => i.classList.remove("dup"));
+            if (cur === "all") {
+              note.hidden = true;
+              return;
+            }
+            const by = {};
+            ins.forEach((i) => {
+              const v = i.value.trim();
+              if (v !== "") (by[v] = by[v] || []).push(i);
+            });
+            const msgs = [];
+            Object.keys(by).forEach((v) => {
+              if (by[v].length > 1) {
+                by[v].forEach((i) => i.classList.add("dup"));
+                msgs.push(`Position ${v} is used by ${by[v].length} teams`);
+              }
+              if (+v < 1 || +v > teams.length) {
+                by[v].forEach((i) => i.classList.add("dup"));
+                msgs.push(`Position ${v} is outside 1 to ${teams.length}`);
+              }
+            });
+            note.hidden = !msgs.length;
+            note.textContent = msgs.join(". ");
+          };
+          rowsEl.addEventListener("input", markDups);
+          new MutationObserver(markDups).observe(rowsEl, { childList: true });
+          markDups();
+
+          // paste results from a spreadsheet
+          const ra = $("resApply");
+          ra.onclick = () => {
+            if (cur === "all") {
+              toast("Pick a match tab first");
+              return;
+            }
+            const lines = $("resPaste").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+            const isN = (x) => /^\d+(\.\d+)?$/.test(x);
+            const parsed = [];
+            lines.forEach((l) => {
+              let c = l.split(/\t|,|;/).map((x) => x.trim());
+              if (c.length === 1) {
+                let m = l.match(/^(.*?)\s+(\d+)\s+(\d+)$/);
+                if (m) c = [m[1], m[2], m[3]];
+                else if ((m = l.match(/^(\d+)\s+(\d+)$/))) c = [m[1], m[2]];
+              }
+              let name = "", p = "", k = "";
+              if (c.length >= 3 && !isN(c[0])) [name, p, k] = c;
+              else if (c.length >= 2 && isN(c[0]) && isN(c[1])) [p, k] = c;
+              else if (c.length === 2 && !isN(c[0]) && isN(c[1])) [name, p] = c;
+              else return;
+              if ((p && !isN(p)) || (k && !isN(k))) return; // header or junk line
+              parsed.push({ name, p, k });
+            });
+            if (!parsed.length) {
+              toast("Nothing recognised. Use: team, position, kills");
+              return;
+            }
+            let ord = 0, done = 0;
+            const miss = [];
+            parsed.forEach((r) => {
+              let tm;
+              if (r.name) {
+                const key = r.name.toLowerCase();
+                tm = teams.find((t) => (t.name || "").trim().toLowerCase() === key);
+                if (!tm) {
+                  miss.push(r.name);
+                  return;
+                }
+              } else tm = teams[ord++];
+              if (!tm) return;
+              const prev = tm.m[cur] || { p: "", k: "", a: "" };
+              tm.m[cur] = { ...prev, p: r.p, k: r.k };
+              done++;
+            });
+            editor();
+            if (!miss.length) $("resPaste").value = "";
+            toast(
+              `Applied ${done} row${done === 1 ? "" : "s"}` +
+                (miss.length ? `. Not matched: ${miss.slice(0, 3).join(", ")}${miss.length > 3 ? "…" : ""}` : ""),
+            );
+          };
+
+          /* ===== B. Undo / redo for results, teams, slot list, schedule ===== */
+          // Uploaded images (logos, photos) are interned so undo can restore them cheaply.
+          const imgMap = new Map(),
+            imgList = [];
+          const dataState = () =>
+            JSON.stringify({ teams, nm, cur, SL, SC, TP, TQ, CE }, (k, v) => {
+              if (typeof v === "string" && v.length > 300 && v.startsWith("data:")) {
+                let id = imgMap.get(v);
+                if (id === undefined) {
+                  id = imgList.push(v) - 1;
+                  imgMap.set(v, id);
+                }
+                return "@@img" + id;
+              }
+              return v;
+            });
+          let last = dataState(), undo = [], redo = [], tmr, applying = false;
+          const bU = document.createElement("button"),
+            bR = document.createElement("button");
+          bU.type = bR.type = "button";
+          bU.id = "uxUndo";
+          bR.id = "uxRedo";
+          bU.innerHTML = "&#8630; Undo";
+          bR.innerHTML = "Redo &#8631;";
+          bU.title = "Undo (Ctrl/Cmd + Z)";
+          bR.title = "Redo (Ctrl/Cmd + Shift + Z)";
+          const grp = document.createElement("div");
+          grp.className = "uxgrp";
+          grp.append(bU, bR);
+          const fold = $("uxFold");
+          fold.before(grp);
+          const sync = () => {
+            bU.disabled = !undo.length;
+            bR.disabled = !redo.length;
+          };
+          sync();
+          const record = () => {
+            if (applying) return;
+            const s = dataState();
+            if (s === last) return;
+            undo.push(last);
+            if (undo.length > 100) undo.shift();
+            redo.length = 0;
+            last = s;
+            sync();
+          };
+          const queue = () => {
+            clearTimeout(tmr);
+            tmr = setTimeout(record, 500);
+          };
+          ["input", "change", "click"].forEach((ev) =>
+            panel.addEventListener(ev, () => setTimeout(queue, 0)),
+          );
+          // image uploads finish asynchronously and then call poster(); record those too
+          const basePoster = poster;
+          poster = function () {
+            const r = basePoster.apply(this, arguments);
+            if (!applying) queue();
+            return r;
+          };
+          const apply = (s) => {
+            applying = true;
+            try {
+              const o = JSON.parse(s, (k, v) =>
+                typeof v === "string" && v.startsWith("@@img") ? imgList[+v.slice(5)] : v,
+              );
+              teams = o.teams;
+              nm = o.nm;
+              cur = o.cur;
+              if (o.TP) TP = o.TP;
+              if (o.TQ) TQ = o.TQ;
+              if (o.CE) CE = o.CE;
+              Object.keys(SL).forEach((k) => delete SL[k]);
+              Object.assign(SL, o.SL);
+              Object.keys(SC).forEach((k) => delete SC[k]);
+              Object.assign(SC, o.SC);
+              [editor, slotEditor, schedEditor, teamsEditor, topEditor, certEditor].forEach((fn) => {
+                try {
+                  fn();
+                } catch (err) {
+                  console.error(err);
+                }
+              });
+              poster();
+              last = s;
+            } finally {
+              applying = false;
+            }
+          };
+          const doUndo = () => {
+            clearTimeout(tmr);
+            record();
+            if (!undo.length) return;
+            redo.push(last);
+            apply(undo.pop());
+            sync();
+            toast("Undone");
+          };
+          const doRedo = () => {
+            clearTimeout(tmr);
+            record();
+            if (!redo.length) return;
+            undo.push(last);
+            apply(redo.pop());
+            sync();
+            toast("Redone");
+          };
+          bU.onclick = doUndo;
+          bR.onclick = doRedo;
+          document.addEventListener("keydown", (e) => {
+            if (!(e.ctrlKey || e.metaKey)) return;
+            const k = e.key.toLowerCase();
+            if (k !== "z" && k !== "y") return;
+            const a = document.activeElement;
+            const isField = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+            const tracked = a && a.closest && a.closest("#rows,#slRows,#scRows,#tabs,#tpRows,#tqRows");
+            if (isField && !tracked) return; // keep native undo in other text fields
+            e.preventDefault();
+            if (k === "y" || e.shiftKey) doRedo();
+            else doUndo();
+          });
+
+          /* ===== C. Autosave indicator + image-loss warning ===== */
+          const pvi = $q(".pvhead i");
+          if (pvi) {
+            pvi.textContent = "Changes save automatically";
+            let seen = null;
+            try {
+              seen = localStorage.getItem("bpt");
+            } catch (_) {}
+            setInterval(() => {
+              try {
+                const v = localStorage.getItem("bpt");
+                if (v !== seen) {
+                  seen = v;
+                  pvi.textContent =
+                    "Autosaved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                }
+              } catch (_) {}
+            }, 1000);
+          }
+
+          /* ===== D. Find a setting ===== */
+          const wrap = document.createElement("div");
+          wrap.className = "sfwrap";
+          wrap.innerHTML =
+            '<input id="sfInput" type="search" placeholder="Find a setting (e.g. logo, font, note)" aria-label="Find a setting" autocomplete="off" />';
+          const empty = document.createElement("div");
+          empty.id = "sfEmpty";
+          empty.hidden = true;
+          empty.textContent = "No settings match your search on this page.";
+          $q(".uxbar", panel).after(wrap);
+          wrap.after(empty);
+          const sf = $("sfInput");
+
+          const txt = (el) => {
+            const out = [];
+            const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+              acceptNode: (n) => {
+                const p = n.parentElement;
+                if (p && p.tagName === "OPTION" && p.parentElement.options && p.parentElement.options.length > 20)
+                  return NodeFilter.FILTER_REJECT;
+                return NodeFilter.FILTER_ACCEPT;
+              },
+            });
+            while (w.nextNode()) out.push(w.currentNode.nodeValue);
+            const add = (i) => out.push(i.placeholder || "", i.getAttribute("aria-label") || "");
+            if (el.matches && el.matches("input,textarea")) add(el);
+            el.querySelectorAll && el.querySelectorAll("input,textarea").forEach(add);
+            if (el.dataset && el.dataset.sub) out.push(el.dataset.sub);
+            return out.join(" ").toLowerCase();
+          };
+          const isCut = (c) =>
+            c.matches("label,.subhd,.lblrow,details") ||
+            (c.matches(".two") && c.querySelector(":scope > label, :scope > div > label"));
+
+          const proc = (d, q, all) => {
+            if (d.dataset.sfOpen === undefined) d.dataset.sfOpen = d.open ? "1" : "0";
+            const sum = d.querySelector(":scope > summary");
+            const sumHit = !!sum && txt(sum).includes(q);
+            if (sumHit || all) {
+              d.open = true;
+              return true;
+            }
+            const kids = [...d.children].filter((c) => c !== sum);
+            const segs = [];
+            let seg = null, section = "";
+            kids.forEach((c) => {
+              if (c.matches(".subhd")) {
+                section = txt(c);
+                segs.push({ els: [c], head: true, section });
+                seg = null;
+                return;
+              }
+              if (isCut(c) || !seg) {
+                seg = { els: [], section };
+                segs.push(seg);
+              }
+              seg.els.push(c);
+              if (c.matches("details")) {
+                seg.nested = c;
+                seg = null;
+              }
+            });
+            let any = false;
+            segs.forEach((s) => {
+              if (s.head) return;
+              s.m = s.nested
+                ? proc(s.nested, q, false) || s.section.includes(q)
+                : s.els.some((e) => txt(e).includes(q)) || s.section.includes(q);
+              if (s.m) any = true;
+            });
+            segs.forEach((s) => {
+              if (s.head) s.m = segs.some((x) => !x.head && x.m && x.section === s.section);
+              if (!s.m) s.els.forEach((e) => e.classList.add("sf-hide"));
+            });
+            if (any) d.open = true;
+            return any;
+          };
+          const filter = () => {
+            const q = sf.value.trim().toLowerCase();
+            panel.classList.toggle("sf-active", !!q);
+            panel.querySelectorAll(".sf-hide").forEach((e) => e.classList.remove("sf-hide"));
+            if (!q) {
+              panel.querySelectorAll("details[data-sf-open]").forEach((d) => {
+                d.open = d.dataset.sfOpen === "1";
+                delete d.dataset.sfOpen;
+              });
+              empty.hidden = true;
+              return;
+            }
+            let any = false;
+            panel.querySelectorAll(":scope > details.grp").forEach((g) => {
+              if (getComputedStyle(g).display === "none") return;
+              if (proc(g, q, false)) any = true;
+              else g.classList.add("sf-hide");
+            });
+            empty.hidden = any;
+          };
+          let ft;
+          sf.addEventListener("input", () => {
+            clearTimeout(ft);
+            ft = setTimeout(filter, 120);
+          });
+          sf.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+              sf.value = "";
+              filter();
+              sf.blur();
+            }
+          });
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "/" && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+              e.preventDefault();
+              sf.focus();
+              sf.select();
+            }
+          });
+          // page change: re-run so hidden groups for the new page are evaluated
+          document.querySelector(".nav").addEventListener("click", () => setTimeout(() => sf.value && filter(), 60));
+        } catch (err) {
+          console.error("Workflow layer failed", err);
+        }
+      })();
+      /* ---------- Collapsible rarely-changed sections ---------- */
+      (function () {
+        try {
+          const panel = document.querySelector(".app > .panel");
+          const names = ["Titles & text", "Social handles", "Logos", "Look & style"];
+          panel.querySelectorAll(".subhd").forEach((h) => {
+            if (!names.includes(h.textContent.trim())) return;
+            const mem = [];
+            for (let e = h.nextElementSibling; e && !e.matches(".subhd"); e = e.nextElementSibling) {
+              const sum = e.matches("details") && e.querySelector(":scope > summary");
+              if (sum && /points system/i.test(sum.textContent)) continue; // scoring rules stay visible
+              mem.push(e);
+            }
+            mem.forEach((e) => e.classList.add("sec-hid"));
+            h.classList.add("subtog");
+            h.setAttribute("role", "button");
+            h.tabIndex = 0;
+            h.setAttribute("aria-expanded", "false");
+            const toggle = () => {
+              const open = !h.classList.contains("open");
+              h.classList.toggle("open", open);
+              h.setAttribute("aria-expanded", open);
+              mem.forEach((e) => e.classList.toggle("sec-hid", !open));
+            };
+            h.addEventListener("click", toggle);
+            h.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggle();
+              }
+            });
+          });
+        } catch (err) {
+          console.error("Collapsible sections failed", err);
+        }
+      })();
     </script>
   </body>
 </html>
