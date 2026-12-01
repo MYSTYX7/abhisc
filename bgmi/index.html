@@ -4743,6 +4743,16 @@
       #aiPanel .ai-sum { margin-top: 10px; font-size: 13px; }
       #aiPanel .ai-warn { color: #ffb020; font-size: 12px; margin-top: 4px; }
       #aiPanel pre.ai-raw { max-height: 260px; overflow: auto; font-size: 11px; background: #120a0b; padding: 8px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; }
+      #aiPanel .ai-dd { position: relative; }
+      #aiPanel .ai-dd input { padding-right: 30px; cursor: pointer; }
+      #aiPanel .ai-dd::after { content: "▾"; position: absolute; right: 11px; top: 9px; color: var(--mut); pointer-events: none; }
+      #aiPanel .ai-ddl {
+        display: none; position: absolute; left: 0; right: 0; top: calc(100% + 2px); z-index: 20;
+        max-height: 260px; overflow-y: auto; background: #120a0b; border: 1px solid var(--ac); border-radius: 6px;
+      }
+      #aiPanel .ai-ddl.open { display: block; }
+      #aiPanel .ai-ddl div { padding: 8px 10px; font-size: 13px; cursor: pointer; word-break: break-all; }
+      #aiPanel .ai-ddl div:hover, #aiPanel .ai-ddl div.sel { background: #2b1a1b; }
       #aiToast {
         position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 99;
         background: #1f3a2a; color: #d6ffe6; border: 1px solid #3ddc84; border-radius: 8px;
@@ -5444,34 +5454,27 @@
         your <b>Slot List</b> tab, and the points are added to the Points Table.
       </p>
       <details class="grp" id="aiCfgBox">
-        <summary class="gs">OpenRouter settings</summary>
-        <label for="aiKey">OpenRouter API key</label>
+        <summary class="gs">AI provider settings</summary>
+        <label for="aiProv">Provider</label>
+        <select id="aiProv"><option value="openrouter">OpenRouter</option><option value="groq">Groq</option></select>
+        <label for="aiKey" id="aiKeyLbl">API key</label>
         <input id="aiKey" type="password" autocomplete="off" placeholder="sk-or-v1-..." />
         <label class="ce-qr-toggle"><input id="aiRemember" type="checkbox" />Remember the key in this browser</label>
         <div class="two">
           <div>
-            <label for="aiModel">Model (slug)</label>
-            <input id="aiModel" list="aiModels" />
-            <datalist id="aiModels">
-              <option value="~anthropic/claude-sonnet-latest"></option>
-              <option value="google/gemini-2.5-flash"></option>
-              <option value="openai/gpt-4o"></option>
-              <option value="qwen/qwen2.5-vl-72b-instruct"></option>
-            </datalist>
+            <label for="aiModel">Model</label>
+            <div class="ai-dd"><input id="aiModel" autocomplete="off" /><div class="ai-ddl" id="aiModelList" role="listbox"></div></div>
           </div>
           <div>
             <label for="aiEndpoint">API base URL</label>
             <input id="aiEndpoint" />
           </div>
         </div>
+        <label for="aiTpm">Output tokens per minute limit (0 = no limit)</label>
+        <input id="aiTpm" type="number" min="0" step="50" />
         <div class="acts"><button type="button" id="aiTest">Test connection</button></div>
         <div class="ai-log" id="aiTestLog" role="status"></div>
-        <p class="hint">
-          Create a key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color: var(--ac)">openrouter.ai/keys</a>.
-          Pick a model that accepts images; all slugs are listed at
-          <a href="https://openrouter.ai/models" target="_blank" rel="noopener" style="color: var(--ac)">openrouter.ai/models</a>.
-          The key is stored only in this browser and sent only to the base URL above.
-        </p>
+        <p class="hint" id="aiProvHint"></p>
       </details>
 
       <div class="ai-cols">
@@ -9309,6 +9312,32 @@
       (function () {
         const CFG_KEY = "bpt_or",
           SLOT_KEY = "bpt_ai_slots";
+        const PROV = {
+          openrouter: {
+            label: "OpenRouter",
+            endpoint: "https://openrouter.ai/api/v1",
+            model: "google/gemma-4-31b-it:free",
+            tpm: 0,
+            ph: "sk-or-v1-...",
+            models: [
+              "google/gemma-4-31b-it:free",
+              "nvidia/nemotron-3.5-super-vl:free",
+              "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+              "google/gemma-4-26b-a4b-it:free",
+              "particle-ai/particle-1:free",
+            ],
+            hint: 'Create a key at <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" style="color: var(--ac)">openrouter.ai/keys</a>. Use a model that accepts images; all slugs are at <a href="https://openrouter.ai/models" target="_blank" rel="noopener" style="color: var(--ac)">openrouter.ai/models</a>.',
+          },
+          groq: {
+            label: "Groq",
+            endpoint: "https://api.groq.com/openai/v1",
+            model: "qwen/qwen3.8-27b",
+            tpm: 1000,
+            ph: "gsk_...",
+            models: ["qwen/qwen3.8-27b"],
+            hint: 'Create a key at <a href="https://console.groq.com/keys" target="_blank" rel="noopener" style="color: var(--ac)">console.groq.com/keys</a>. Screenshots need a <b>vision</b> model. Text-only models such as openai/gpt-oss-120b cannot read images (they work for Test connection only).',
+          },
+        };
         const DEF = {
           endpoint: "https://openrouter.ai/api/v1",
           model: "~anthropic/claude-sonnet-latest",
@@ -9328,8 +9357,20 @@
             localStorage.setItem(k, JSON.stringify(v));
           } catch (_) {}
         };
+        const loadStore = () => {
+          const o = rd(CFG_KEY, {});
+          const st = { provider: o.provider || "openrouter", remember: !!o.remember, profiles: o.profiles || {} };
+          if (!o.profiles && (o.key || o.model)) st.profiles.openrouter = { key: o.key || "", model: o.model, endpoint: o.endpoint };
+          return st;
+        };
+        const STORE = loadStore();
+        const profile = (id) => {
+          const P = PROV[id];
+          if (id === "groq" && STORE.profiles.groq && /^meta-llama\/llama-4-/.test(STORE.profiles.groq.model || "")) STORE.profiles.groq.model = P.model; // old default
+          return (STORE.profiles[id] = Object.assign({ key: "", model: P.model, endpoint: P.endpoint, tpm: P.tpm }, STORE.profiles[id] || {}));
+        };
         const S = {
-          cfg: Object.assign({}, DEF, rd(CFG_KEY, {})),
+          cfg: null,
           slotImgs: [],
           resImgs: [],
           slots: rd(SLOT_KEY, []),
@@ -9340,19 +9381,16 @@
         };
 
         const SLOT_PROMPT =
-          "This is a screenshot of a BGMI / PUBG Mobile esports lobby team list. Each team card has a large slot number " +
-          "(the team number) on the left and up to 4 player names stacked next to it. " +
-          'Return ONLY valid JSON, no markdown, in this shape: {"slots":[{"slot":12,"players":["name1","name2","name3","name4"]}]}. ' +
-          "Rules: copy every player name exactly as written, including clan tags, prefixes, digits and special characters. " +
-          "Include every player of every fully visible card. Ignore the '/0 Eliminations' text, the header ('Remaining', 'Team'), " +
-          "the close button and the blurred background. slot must be an integer. Skip cards that are cut off.";
+          "BGMI / PUBG Mobile lobby team list screenshot. Each team card has a large slot number on the left and up to 4 player names next to it. " +
+          'Reply with ONLY compact JSON on one line, no markdown, no explanation: {"s":[[12,"name1","name2","name3","name4"],[13,"name1","name2"]]}. ' +
+          "Each inner array is the slot number (integer) followed by that card's player names, copied exactly as written (clan tags, digits and special characters included). " +
+          "Ignore '/0 Eliminations' text, the header, buttons and the blurred background. Skip cards that are cut off.";
         const RES_PROMPT =
-          "This is a screenshot of a BGMI / PUBG Mobile match result (ranking) screen. Each block is one team. " +
-          "The rank is the big number at the left of the block; the first-place block shows a crown/medal badge instead of a number, so its rank is 1. " +
-          "Each block lists up to 4 players, and each player has a count at the right such as '5 finishes', '1 finish' or '0 finishes' (finishes = kills). " +
-          'Return ONLY valid JSON, no markdown, in this shape: {"results":[{"rank":1,"players":[{"name":"exact name","finishes":3}]}]}. ' +
-          "Rules: copy every player name exactly as written, including clan tags, digits and special characters. finishes and rank must be integers. " +
-          "Include only blocks that are fully visible; skip a block that is cut off at the top or bottom edge. Ignore buttons such as 'Continue'.";
+          "BGMI / PUBG Mobile match result (ranking) screenshot. Each block is one team. The rank is the big number at the left; the first-place block shows a crown badge instead of a number (rank 1). " +
+          "Each player has a count at the right such as '5 finishes', '1 finish' or '0 finishes' (finishes = kills). " +
+          'Reply with ONLY compact JSON on one line, no markdown, no explanation: {"r":[[1,"name1",5,"name2",3,"name3",0,"name4",2],[2,"name1",1]]}. ' +
+          "Each inner array is the rank (integer) followed by player name and finishes (integer) pairs, names copied exactly as written (clan tags, digits and special characters included). " +
+          "Include only fully visible blocks; skip a block cut off at the top or bottom edge. Ignore buttons such as 'Continue'.";
 
         /* ---------- helpers ---------- */
         const FOLD = { 0: "o", 1: "l", i: "l", 5: "s", 8: "b" };
@@ -9495,8 +9533,11 @@
         }
         const cleanKey = () => String(S.cfg.key || "").replace(/^\s*bearer\s+/i, "").replace(/[\s\u200b-\u200f\u2060\ufeff]+/g, "");
         function orHeaders(key) {
-          const h = { "Content-Type": "application/json", Authorization: "Bearer " + key, "X-OpenRouter-Title": "BGMI Studio" };
-          if (/^https?:/.test(location.origin)) h["HTTP-Referer"] = location.origin;
+          const h = { "Content-Type": "application/json", Authorization: "Bearer " + key };
+          if (STORE.provider === "openrouter") {
+            h["X-OpenRouter-Title"] = "BGMI Studio";
+            if (/^https?:/.test(location.origin)) h["HTTP-Referer"] = location.origin;
+          }
           return h;
         }
         function apiErr(status, body) {
@@ -9506,12 +9547,20 @@
             m = (j.error && (j.error.message || j.error.code)) || j.message || m;
           } catch (_) {}
           const hint =
-            { 401: " (check the API key)", 402: " (not enough OpenRouter credits)", 403: " (blocked or moderated)", 404: " (check the model slug)", 429: " (rate limited, wait and retry)" }[status] || "";
+            { 401: " (check the API key)", 402: " (not enough credits)", 403: " (blocked or moderated)", 404: " (check the model slug)", 429: " (rate limited, wait and retry)" }[status] || "";
           const e = new Error("API error " + status + ": " + m + hint);
           e.status = status;
           return e;
         }
-        function outText(j) {
+        function outText(j, ent) {
+          const u = j.usage && (j.usage.completion_tokens != null ? j.usage.completion_tokens : j.usage.output_tokens);
+          if (ent && u != null) ent.n = u; // replace the reservation with the real number
+          const fr = j.choices && j.choices[0] && j.choices[0].finish_reason;
+          if (fr === "length") {
+            const e = new Error("The answer was cut off (too many output tokens). Use a screenshot with fewer rows, or raise the limit.");
+            e.status = 0;
+            throw e;
+          }
           // chat completions shape
           let c = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
           if (Array.isArray(c)) c = c.map((x) => x.text || "").join("");
@@ -9526,6 +9575,46 @@
               .join("");
           return "";
         }
+        /* ----- rate-limit protection: token budget per minute + automatic wait-and-retry ----- */
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const USED = []; // {t, n}: output tokens reserved or used in the last minute
+        const waitNote = (t) => {
+          const el = $("aiLog");
+          el.classList.remove("err");
+          el.textContent = t;
+        };
+        async function countdown(ms, why) {
+          for (let left = Math.ceil(ms / 1000); left > 0; left--) {
+            waitNote(why + " Continuing in " + left + "s…");
+            await sleep(Math.min(1000, ms));
+          }
+        }
+        async function reserve(tokens) {
+          const lim = parseInt(S.cfg.tpm) || 0;
+          if (!lim) return null;
+          tokens = Math.min(tokens, lim);
+          for (;;) {
+            const now = Date.now();
+            while (USED.length && now - USED[0].t >= 60000) USED.shift();
+            const used = USED.reduce((a, x) => a + x.n, 0);
+            if (used + tokens <= lim) {
+              const e = { t: now, n: tokens };
+              USED.push(e);
+              return e;
+            }
+            // wait until enough of the oldest usage has aged out of the 1-minute window
+            let free = lim - used, k = 0;
+            while (k < USED.length && free < tokens) free += USED[k++].n;
+            const ms = USED[Math.max(0, k - 1)].t + 60000 - now + 300;
+            await countdown(ms, "Staying under the " + lim + " tokens/minute limit.");
+          }
+        }
+        const retryDelay = (e) => {
+          if (e.retryAfter > 0) return e.retryAfter * 1000;
+          const m = /try again in\s+([\d.]+)\s*(ms|s|m)\b/i.exec(e.message);
+          if (!m) return 0;
+          return parseFloat(m[1]) * { ms: 1, s: 1000, m: 60000 }[m[2].toLowerCase()];
+        };
         async function post(path, payload, key) {
           let r;
           try {
@@ -9535,10 +9624,14 @@
               body: JSON.stringify(payload),
             });
           } catch (e) {
-            throw new Error("Could not reach OpenRouter (" + e.message + "). Check your internet connection and the base URL.");
+            throw new Error("Could not reach " + PROV[STORE.provider].label + " (" + e.message + "). Check your internet connection and the base URL.");
           }
           const body = await r.text();
-          if (!r.ok) throw apiErr(r.status, body);
+          if (!r.ok) {
+            const e = apiErr(r.status, body);
+            e.retryAfter = parseFloat(r.headers.get("retry-after")) || 0;
+            throw e;
+          }
           let j;
           try {
             j = JSON.parse(body);
@@ -9549,15 +9642,16 @@
           return j;
         }
         // One request. Text-only when dataUrl is empty. Tries chat completions, then the Responses API.
-        async function askAI(dataUrl, prompt) {
+        async function askOnce(dataUrl, prompt, maxOut, ent) {
           const model = S.cfg.model,
             key = cleanKey();
-          if (!key) throw new Error("Enter your OpenRouter API key first.");
+          if (!key) throw new Error("Enter your " + PROV[STORE.provider].label + " API key first.");
           if (/[^\x21-\x7e]/.test(key))
-            throw new Error("The API key contains characters that are not allowed. Delete it and paste only the key, which looks like sk-or-v1-xxxx.");
+            throw new Error("The API key contains characters that are not allowed. Delete it and paste only the key itself.");
           const chat = {
             model,
             temperature: 0,
+            max_tokens: maxOut,
             messages: [
               {
                 role: "user",
@@ -9568,9 +9662,18 @@
             ],
           };
           try {
-            return outText(await post("/chat/completions", chat, key));
+            if (STORE.provider === "groq" && /qwen3|qwq|deepseek-r1|gpt-oss/i.test(model)) {
+              // reasoning models spend output tokens on hidden thinking; keep it to a minimum
+              const light = /gpt-oss/i.test(model) ? { reasoning_effort: "low" } : { reasoning_effort: "none" };
+              try {
+                return outText(await post("/chat/completions", Object.assign({}, chat, light), key), ent);
+              } catch (e0) {
+                if (e0.status !== 400) throw e0;
+              }
+            }
+            return outText(await post("/chat/completions", chat, key), ent);
           } catch (e) {
-            if (![400, 404, 405, 422].includes(e.status) || !dataUrl) throw e;
+            if (STORE.provider !== "openrouter" || ![400, 404, 405, 422].includes(e.status) || !dataUrl) throw e;
             const resp = {
               model,
               input: [
@@ -9578,9 +9681,24 @@
               ],
             };
             try {
-              return outText(await post("/responses", resp, key));
+              return outText(await post("/responses", resp, key), ent);
             } catch (e2) {
               throw e; // report the original error
+            }
+          }
+        }
+        async function askAI(dataUrl, prompt, maxOut) {
+          maxOut = maxOut || 300;
+          for (let attempt = 0; ; attempt++) {
+            const ent = await reserve(maxOut);
+            try {
+              return await askOnce(dataUrl, prompt, maxOut, ent);
+            } catch (e) {
+              const wait = e.status === 429 ? retryDelay(e) : 0;
+              if (ent) ent.n = Math.max(ent.n, 0);
+              if (!wait || attempt >= 3 || /captcha|verif/i.test(e.message)) throw e;
+              if (ent) ent.n = parseInt(S.cfg.tpm) || ent.n; // the provider says we are full: assume the window is used up
+              await countdown(wait + 1000, "Rate limit reached.");
             }
           }
         }
@@ -9701,7 +9819,7 @@
           if (!S.cfg.key.trim() || /[^\x21-\x7e\s\u200b-\u200f\u2060\ufeff]/.test(S.cfg.key)) {
             $("aiCfgBox").open = true;
             $("aiKey").focus();
-            return log("Enter your OpenRouter API key in the settings first (only the key, like sk-or-v1-xxxx).", true);
+            return log("Enter your " + PROV[STORE.provider].label + " API key in the settings first (only the key itself).", true);
           }
           if (!S.resImgs.length) return log("Add at least one result screenshot.", true);
           if (!S.slotImgs.length && !S.slots.length)
@@ -9721,7 +9839,7 @@
             const url = await readImage(j.x.file);
             let text;
             try {
-              text = await askAI(url, j.kind === "slot" ? SLOT_PROMPT : RES_PROMPT);
+              text = await askAI(url, j.kind === "slot" ? SLOT_PROMPT : RES_PROMPT, j.kind === "slot" ? 600 : 450);
             } catch (e) {
               if (/API error (401|402|403|429)/.test(e.message)) S.halt = true;
               throw e;
@@ -9738,17 +9856,30 @@
             const j = jobs[i];
             if (!o.ok) return errs.push(`${j.x.file.name}: ${o.e.message}`);
             if (j.kind === "slot") {
-              (o.v.slots || []).forEach((s) => {
-                const slot = parseInt(s.slot),
-                  players = (s.players || []).map((p) => String(p).trim()).filter(Boolean);
+              (o.v.s || o.v.slots || []).forEach((s) => {
+                let slot, players;
+                if (Array.isArray(s)) {
+                  slot = parseInt(s[0]);
+                  players = s.slice(1);
+                } else {
+                  slot = parseInt(s.slot);
+                  players = s.players || [];
+                }
+                players = players.map((p) => String(p).trim()).filter(Boolean);
                 if (slot >= 1 && players.length) newSlots.push({ slot, players });
               });
             } else {
-              (o.v.results || []).forEach((g) => {
-                const rank = parseInt(g.rank),
-                  players = (g.players || [])
-                    .map((p) => ({ name: String((p && p.name) || p || "").trim(), finishes: parseInt(p && p.finishes) || 0 }))
-                    .filter((p) => p.name);
+              (o.v.r || o.v.results || []).forEach((g) => {
+                let rank, players;
+                if (Array.isArray(g)) {
+                  rank = parseInt(g[0]);
+                  players = [];
+                  for (let k = 1; k < g.length; k += 2) players.push({ name: String(g[k] == null ? "" : g[k]).trim(), finishes: parseInt(g[k + 1]) || 0 });
+                } else {
+                  rank = parseInt(g.rank);
+                  players = (g.players || []).map((p) => ({ name: String((p && p.name) || p || "").trim(), finishes: parseInt(p && p.finishes) || 0 }));
+                }
+                players = players.filter((p) => p.name);
                 if (rank >= 1 && players.length) groups.push({ rank, players });
               });
             }
@@ -9822,19 +9953,55 @@
 
         /* ---------- events ---------- */
         function bind() {
-          const c = S.cfg;
-          $("aiKey").value = c.key || "";
-          $("aiRemember").checked = !!c.remember;
-          $("aiModel").value = c.model;
-          $("aiEndpoint").value = c.endpoint;
           const persist = () => {
-            const o = { endpoint: c.endpoint, model: c.model, remember: c.remember, key: c.remember ? c.key : "" };
-            wr(CFG_KEY, o);
+            const out = { provider: STORE.provider, remember: STORE.remember, profiles: {} };
+            Object.keys(STORE.profiles).forEach((id) => {
+              const p = STORE.profiles[id];
+              out.profiles[id] = { key: STORE.remember ? p.key : "", model: p.model, endpoint: p.endpoint, tpm: p.tpm };
+            });
+            wr(CFG_KEY, out);
           };
-          $("aiKey").oninput = (e) => ((c.key = e.target.value), persist());
-          $("aiRemember").onchange = (e) => ((c.remember = e.target.checked), persist());
-          $("aiModel").oninput = (e) => ((c.model = e.target.value.trim() || DEF.model), persist());
-          $("aiEndpoint").oninput = (e) => ((c.endpoint = e.target.value.trim() || DEF.endpoint), persist());
+          const showProv = () => {
+            const id = STORE.provider,
+              P = PROV[id],
+              c = (S.cfg = profile(id));
+            $("aiProv").value = id;
+            $("aiKeyLbl").textContent = P.label + " API key";
+            $("aiKey").placeholder = P.ph;
+            $("aiKey").value = c.key || "";
+            $("aiModel").value = c.model;
+            $("aiEndpoint").value = c.endpoint;
+            $("aiTpm").value = c.tpm;
+            $("aiModelList").classList.remove("open");
+            $("aiProvHint").innerHTML = P.hint + " The key is stored only in this browser and sent only to the base URL above.";
+            $("aiTestLog").textContent = "";
+          };
+          $("aiRemember").checked = STORE.remember;
+          showProv();
+          $("aiProv").onchange = (e) => ((STORE.provider = e.target.value), showProv(), persist());
+          $("aiKey").oninput = (e) => ((S.cfg.key = e.target.value), persist());
+          $("aiRemember").onchange = (e) => ((STORE.remember = e.target.checked), persist());
+          $("aiModel").oninput = (e) => ((S.cfg.model = e.target.value.trim() || PROV[STORE.provider].model), persist());
+          const ml = $("aiModelList"),
+            openList = () => {
+              ml.innerHTML = PROV[STORE.provider].models
+                .map((m) => `<div role="option" data-v="${esc(m)}" class="${m === $("aiModel").value ? "sel" : ""}">${esc(m)}</div>`)
+                .join("");
+              ml.classList.add("open");
+            };
+          $("aiModel").onfocus = $("aiModel").onclick = openList;
+          $("aiModel").onkeydown = (e) => e.key === "Escape" && ml.classList.remove("open");
+          $("aiModel").onblur = () => setTimeout(() => ml.classList.remove("open"), 150);
+          ml.onmousedown = (e) => {
+            const v = e.target.dataset.v;
+            if (!v) return;
+            e.preventDefault();
+            $("aiModel").value = v;
+            $("aiModel").dispatchEvent(new Event("input"));
+            ml.classList.remove("open");
+          };
+          $("aiTpm").oninput = (e) => ((S.cfg.tpm = Math.max(0, parseInt(e.target.value) || 0)), persist());
+          $("aiEndpoint").oninput = (e) => ((S.cfg.endpoint = e.target.value.trim() || PROV[STORE.provider].endpoint), persist());
           [
             ["aiSlotZone", "aiSlotFile", "slot"],
             ["aiResZone", "aiResFile", "res"],
