@@ -183,6 +183,14 @@
       #stage {
         width: 100%;
       }
+
+      /* ===== Made-by footer (all designs except Certificate) ===== */
+      #poster > .mkft{position:relative;margin-top:10px;height:calc(var(--mxs,18px)*1.35 + 26px);background:#232426;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:center;align-items:center;padding:0 54px;pointer-events:none;z-index:5;font-family:var(--mxf,'Montserrat'),sans-serif;font-size:var(--mxs,18px);line-height:1}
+      #poster > .mkft span{letter-spacing:.28em;margin-right:-.28em;font-weight:700;color:#fff;white-space:nowrap;text-transform:uppercase;text-align:center}
+      #poster > .mkft b{color:var(--mxc,#ff1f4b);font-weight:800}
+      #poster[data-page="cert"] > .mkft,#poster[data-nomx] > .mkft{display:none}
+      #poster:not([data-page="cert"]):not([data-nomx]){padding-bottom:0;min-height:0}
+      body[data-page="cert"] #mxBox{display:none !important}
       /* poster */
       #poster {
         width: 1100px;
@@ -4978,6 +4986,17 @@
               />
             </div>
             <p class="hint">Adjusts only team-name text across every design.</p>
+          </div>
+          <div id="mxBox" style="grid-column: 1/-1">
+            <label>Footer ("Made by") &mdash; text, name, font, size, colour</label>
+            <label style="display:flex;gap:6px;align-items:center"><input id="mxOn" type="checkbox" checked style="width:auto" /> Show footer</label>
+            <div class="fr" style="grid-template-columns: 1fr 1fr">
+              <input id="mxT" value="Made by:" aria-label="Footer label" /><input id="mxN" value="MYSTYX7" aria-label="Footer name" />
+            </div>
+            <div class="fr" style="grid-template-columns: 1fr 70px 44px">
+              <select id="mxF" aria-label="Footer font"></select><input id="mxS" type="number" min="10" max="60" value="18" aria-label="Footer font size px" /><input id="mxC" type="color" value="#ff1f4b" aria-label="Footer name colour" />
+            </div>
+            <label>Gap above footer strip (px)</label><input id="mxG" type="number" min="0" max="60" value="10" aria-label="Gap above footer px" />
           </div>
           <details>
             <summary>Logo size and position</summary>
@@ -10078,6 +10097,74 @@
           if (!S.cfg.key) $("aiCfgBox").open = true;
         };
         if (page === "ai") window.aiEditor();
+      })();
+
+      /* ===== Made-by footer ===== */
+      (function () {
+        const mx = { on: true, t: "Made by:", n: "MYSTYX7", f: "Montserrat", s: 18, c: "#ff1f4b", g: 10 };
+        const fsel = $("mxF");
+        fsel.innerHTML = '<option>Montserrat</option>' + FONTS.map((f) => `<option>${f[0]}</option>`).join("");
+        fsel.value = mx.f;
+        function placeMx() {
+          const P = $("poster"), m = P.querySelector(":scope > .mkft");
+          if (!m) return;
+          const sc = P.getBoundingClientRect().width / P.offsetWidth || 1,
+            cs = getComputedStyle(P);
+          m.style.margin = `0 -${cs.paddingRight} 0 -${cs.paddingLeft}`;
+          let bot = 0;
+          for (const c of P.children) {
+            if (c === m) continue;
+            const p = getComputedStyle(c);
+            if (p.position === "absolute" || p.position === "fixed" || p.display === "none") continue;
+            const r = c.getBoundingClientRect();
+            if (r.height) bot = Math.max(bot, r.bottom);
+          }
+          const top = m.getBoundingClientRect().top;
+          m.style.marginTop = mx.g - (top - bot) / sc + "px";
+          $("stage").style.height = P.offsetHeight * sc + "px";
+        }
+        const prevFit = fit;
+        fit = function () {
+          const r = prevFit.apply(this, arguments);
+          placeMx();
+          return r;
+        };
+        const prev = poster;
+        poster = function () {
+          const r = prev.apply(this, arguments);
+          const P = $("poster");
+          P.querySelectorAll(":scope > .mkft").forEach((e) => e.remove());
+          if (mx.on && page !== "cert") {
+            P.removeAttribute("data-nomx");
+            P.style.setProperty("--mxf", `'${mx.f}'`);
+            P.style.setProperty("--mxs", mx.s + "px");
+            P.style.setProperty("--mxc", mx.c);
+            const d = document.createElement("div");
+            d.className = "mkft";
+            d.innerHTML = `<span>${esc(mx.t)} <b><svg viewBox="0 0 24 24" width="1.35em" height="1.35em" style="vertical-align:-.28em;margin-right:.45em;letter-spacing:0" fill="#5865F2"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>${esc(mx.n)}</b></span>`;
+            P.appendChild(d);
+            placeMx();
+          } else P.dataset.nomx = 1;
+          return r;
+        };
+        const upd = () => {
+          mx.on = $("mxOn").checked;
+          mx.t = $("mxT").value;
+          mx.n = $("mxN").value;
+          mx.f = fsel.value;
+          mx.s = Math.max(10, Math.min(60, +$("mxS").value || 18));
+          mx.c = $("mxC").value;
+          mx.g = Math.max(0, Math.min(60, +$("mxG").value || 0));
+          loadFont(mx.f).then(() => fit());
+          poster();
+          later();
+        };
+        ["mxOn", "mxT", "mxN", "mxF", "mxS", "mxC", "mxG"].forEach((i) => {
+          $(i).addEventListener("input", upd);
+          $(i).addEventListener("change", upd);
+        });
+        poster();
+        later();
       })();
     </script>
   </body>
