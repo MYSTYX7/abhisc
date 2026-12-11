@@ -4780,6 +4780,36 @@
       #gate .gact button { flex: 1; }
       #gate .gbox.shake { animation: gshake 0.3s; }
       @keyframes gshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+      /* ===== Phone layout ===== */
+      .acts-more button { flex: 1; font-size: 12.5px; padding: 8px 10px; }
+      @media (max-width: 960px) {
+        .acts:has(#gen) { flex-wrap: nowrap; align-items: stretch; }
+        #gen { flex: 1 1 0; min-width: 0; }
+        .acts:has(#gen) #uxJump { position: static; flex: 0 0 auto !important; margin: 0; padding: 0 14px; border-radius: 11px; box-shadow: none; white-space: nowrap; }
+      }
+      @media (max-width: 600px) {
+        .nav {
+          position: sticky; top: 0; z-index: 40; background: var(--bg);
+          flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 10px 12px 8px;
+          scroll-snap-type: x proximity; scrollbar-width: none;
+          -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+          mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+        }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav button { flex: 0 0 auto; scroll-snap-align: start; font-size: 18px; padding: 8px 16px; min-height: 40px; white-space: nowrap; }
+        .app { padding-left: 8px; padding-right: 8px; gap: 12px; }
+        .panel { padding-left: 12px; padding-right: 12px; }
+        .row { grid-template-columns: 18px minmax(70px, 1fr) 38px 40px 40px 44px 26px; gap: 4px; }
+        .row input { min-height: 40px !important; height: 40px; padding: 6px 4px !important; font-size: 14px; }
+        .row .x { height: 40px; }
+        .row span { font-size: 11px; }
+        #gen { font-size: 13px; padding: 10px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .acts:has(#gen) #uxJump { text-align: center; padding: 0 12px; }
+        .uxbar > span:has(.kbd) { display: none; }
+        .acts button, .tabrow button, .addrow button { min-height: 42px; }
+        details > summary, summary.gs { min-height: 44px; }
+      }
     </style>
   </head>
   <body>
@@ -5466,8 +5496,10 @@
           </p>
         </details>
         <div class="acts">
-          <button class="pri" id="gen">Generate image</button
-          ><button id="reset" class="pts-only">Clear all results</button
+          <button class="pri" id="gen">Generate image</button>
+        </div>
+        <div class="acts acts-more">
+          <button id="reset" class="pts-only">Clear all results</button
           ><button id="resetAll">Reset all settings</button>
         </div>
       </div>
@@ -10271,6 +10303,20 @@
         });
         document.getElementById("gateBack").addEventListener("click", () => setPage("pts"));
         update();
+      })();
+    </script>
+
+    <script>
+      (function () {
+        try {
+          const bar = document.querySelector(".acts:has(#gen)"), j = document.getElementById("uxJump");
+          if (bar && j) bar.appendChild(j);
+          const nav = document.querySelector(".nav");
+          const show = () => { const on = nav.querySelector(".on"); if (on) { const l = on.offsetLeft - 12; nav.scrollTo({ left: Math.max(0, l), behavior: "smooth" }); } };
+          const o = setPage;
+          setPage = function (p) { o(p); show(); };
+          show();
+        } catch (e) { console.error("Phone layer failed", e); }
       })();
     </script>
 </body>
