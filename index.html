@@ -12,27 +12,26 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Abhinav Singh Chauhan — AWS DevOps Engineer" />
 <meta property="og:description" content="Abhinav Singh Chauhan — AWS DevOps Engineer with 4+ years of experience in AWS, Terraform, Kubernetes (EKS), CI/CD and observability. AWS Solutions Architect and HashiCorp Terraform certified." />
-<meta property="og:image" content="og-image.png" />
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Abhinav Singh Chauhan — AWS DevOps Engineer" />
 <meta name="twitter:description" content="Abhinav Singh Chauhan — AWS DevOps Engineer with 4+ years of experience in AWS, Terraform, Kubernetes (EKS), CI/CD and observability. AWS Solutions Architect and HashiCorp Terraform certified." />
-<meta name="twitter:image" content="og-image.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abhinav Singh Chauhan","jobTitle":"AWS DevOps Engineer","email":"mailto:cool.abhi@outlook.com","address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"},"sameAs":["https://github.com/MYSTYX7","https://linkedin.com/in/abhisc"],"knowsAbout":["AWS","Terraform","Kubernetes","CI/CD","Ansible","SaltStack","Prometheus","Grafana"]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Tomorrow:wght@400;500;600&family=Stalinist+One&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
 <style>
 :root{--red:#c8102e;--red2:#e74c3c;--rd:#7b1a1a;--bg:#07070a;--text:#e8e0d8;--mut:#8a7f78;--gold:#c8902b;--bd:rgba(200,16,46,.28)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 20% 15%,#0f1530 0,transparent 50%),radial-gradient(ellipse at 85% 70%,#1a0d22 0,transparent 55%),#04040a;background-attachment:fixed;color:var(--text);font:300 17px/1.7 Barlow,sans-serif;overflow-x:hidden}
+body{background:#04040a;color:var(--text);font:300 17px/1.7 Barlow,sans-serif;overflow-x:hidden}
+body:after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 20% 15%,#0f1530 0,transparent 50%),radial-gradient(ellipse at 85% 70%,#1a0d22 0,transparent 55%)}
 #bg{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block}
 main,header,footer{position:relative;z-index:2}
 a{color:inherit;text-decoration:none}
 b{color:var(--gold);font-weight:500}
 @media(hover:hover){body,a,button{cursor:none}}
 /* cursor */
-#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--red2);border-radius:50%;pointer-events:none;z-index:99;transition:width .2s,height .2s,margin .2s,background .2s}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--red2);border-radius:50%;pointer-events:none;z-index:300;transition:width .2s,height .2s,margin .2s,background .2s}
 #cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(200,16,46,.12)}
-#dot{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--red2);border-radius:50%;pointer-events:none;z-index:99}
+#dot{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--red2);border-radius:50%;pointer-events:none;z-index:301}
 @media(hover:none){#cur,#dot{display:none}}
 /* header */
 header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px 4vw;background:linear-gradient(#07070aee,#07070a00);z-index:50}
@@ -55,12 +54,12 @@ nav a:hover,nav a.on{color:#fff}nav a:hover:after,nav a.on:after{transform:scale
 #hud a:hover span{opacity:1}
 @media(max-width:700px){#hud{display:none}}
 /* sections */
-section{min-height:100vh;padding:120px 8vw 80px;display:flex;flex-direction:column;justify-content:center;max-width:1300px;margin:0 auto}
+section{min-height:100vh;min-height:100svh;padding:120px 8vw 80px;display:flex;flex-direction:column;justify-content:center;max-width:1300px;margin:0 auto}
 #home{align-items:flex-start;position:relative}
 .tag{font:500 13px Tomorrow;letter-spacing:5px;color:var(--red2);text-transform:uppercase}
-h1{font:clamp(64px,13vw,190px)/.88 'Bebas Neue';letter-spacing:3px;margin:14px 0}
-h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--red2);display:block}
-h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotateX(-80deg);animation:in .9s forwards cubic-bezier(.2,.8,.2,1)}
+h1{font:clamp(64px,13vw,190px)/.88 'Bebas Neue';letter-spacing:3px;margin:14px 0;color:transparent;-webkit-text-stroke:3px #fff}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:3px #ff1a1a;display:block}
+h1 span:not(.w){display:inline-block;opacity:0;transform:translateY(60px) rotateX(-80deg);animation:in .9s forwards cubic-bezier(.2,.8,.2,1)}
 @keyframes in{to{opacity:1;transform:none}}
 .role{font:500 clamp(16px,2vw,22px) Tomorrow;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
 .lead{max-width:560px;margin:20px 0 34px;color:#bfb5aa}
@@ -78,7 +77,7 @@ h2 small{display:block;font:500 13px Tomorrow;letter-spacing:5px;color:var(--red
 .rv{opacity:0;transform:translateY(50px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.show{opacity:1;transform:none}
 .actions{width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}.actions .term{margin:0;flex:0 1 480px}.actions .cta{margin-left:auto}@media(max-width:700px){.actions{flex-direction:column;align-items:stretch}.actions .cta{margin:0;text-align:center}}
-.term{font:500 14px Tomorrow;color:#9fe3a8;background:rgba(12,12,16,.6);border:1px solid var(--bd);padding:8px 14px;margin:0 0 30px;min-height:38px;min-width:min(100%,420px);white-space:nowrap;overflow:hidden}.term:before{content:'abhi@aws:~$ ';color:var(--red2)}.term:after{content:'▍';animation:bl 1s steps(1) infinite;color:#9fe3a8}@keyframes bl{50%{opacity:0}}
+.term{font:500 14px Tomorrow;color:#9fe3a8;background:rgba(12,12,16,.6);border:1px solid var(--bd);padding:8px 14px;margin:0 0 30px;min-height:38px;min-width:min(100%,420px);white-space:nowrap;overflow:hidden}.term:before{content:'mystyx@ubuntu:~$ ';color:var(--red2)}.term:after{content:'▍';animation:bl 1s steps(1) infinite;color:#9fe3a8}@keyframes bl{50%{opacity:0}}
 #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,40px);background:var(--red);color:#fff;font:500 13px Tomorrow;letter-spacing:2px;padding:10px 20px;z-index:80;opacity:0;transition:.3s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
 #totop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border:1px solid var(--red);background:rgba(10,10,14,.7);color:var(--red2);font-size:18px;z-index:60;opacity:0;pointer-events:none;transition:.3s;display:flex;align-items:center;justify-content:center}#totop.show{opacity:1;pointer-events:auto}#totop:hover{background:var(--red);color:#fff}
 #boot{position:fixed;inset:0;background:#04040a;z-index:200;display:flex;align-items:center;justify-content:center;font:500 14px Tomorrow;letter-spacing:3px;color:#9fe3a8;transition:opacity .6s .2s;white-space:pre}#boot.off{opacity:0;pointer-events:none}
@@ -86,12 +85,13 @@ h2 small{display:block;font:500 13px Tomorrow;letter-spacing:5px;color:var(--red
 
 /* shell */
 .term{cursor:pointer}
-#shell{position:fixed;left:20px;bottom:20px;width:min(820px,calc(100vw - 40px));height:min(420px,60vh);background:rgba(6,6,10,.93);border:1px solid var(--red);box-shadow:0 0 40px rgba(200,16,46,.3);z-index:90;display:flex;flex-direction:column;transform:translateY(130%);transition:transform .4s cubic-bezier(.2,.8,.2,1);font:500 14px/1.55 Tomorrow,monospace;cursor:text}
-#shell.open{transform:none}
+#shell{position:fixed;left:50%;top:50%;width:min(820px,calc(100vw - 40px));height:min(460px,70vh);background:rgba(6,6,10,.93);border:1px solid var(--red);box-shadow:0 0 40px rgba(200,16,46,.3);z-index:90;display:flex;flex-direction:column;transform:translate(-50%,-46%) scale(.96);opacity:0;visibility:hidden;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility .3s;font:500 14px/1.55 Tomorrow,monospace;cursor:text}
+#shell.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;pointer-events:auto}
+#shback{position:fixed;inset:0;background:rgba(2,2,6,.6);backdrop-filter:blur(3px);z-index:89;opacity:0;visibility:hidden;transition:.3s}#shback.on{opacity:1;visibility:visible}
 #shell .bar{display:flex;justify-content:space-between;padding:6px 12px;border-bottom:1px solid var(--bd);font-size:11px;letter-spacing:2px;color:var(--mut);text-transform:uppercase}
 #shell .bar b{cursor:pointer;color:var(--red2)}
 #out{flex:1;overflow:auto;padding:10px 14px;white-space:pre-wrap;color:#cfc7be}
-#out .c{color:#9fe3a8}#out .h{color:var(--gold)}#out a{color:var(--red2);text-decoration:underline}
+#out .c{color:var(--gold);font-weight:600}#out .h{color:#ff8aa0;font-weight:600}#out .v{color:#7fd6ff}#out .m{color:#6d6560}#out .p,#shell .p{color:#9fe3a8;font-weight:600}#out .pb,#shell .pb{color:#6ea8ff;font-weight:600}#out .cm{color:#fff}#out .ok{color:#9fe3a8}#out a{color:var(--red2);text-decoration:underline}
 #shell .row{display:flex;gap:8px;padding:8px 14px;border-top:1px solid var(--bd)}
 #shell .row span{color:#9fe3a8;white-space:nowrap}
 #inp{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;caret-color:var(--red2)}
@@ -106,7 +106,7 @@ h2 small{display:block;font:500 13px Tomorrow;letter-spacing:5px;color:var(--red
 .res{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.res span{border-left:3px solid var(--red2);padding:2px 12px;background:rgba(200,16,46,.08);font-size:15px}
 .cs{font:500 12px Tomorrow;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:none;border:1px solid var(--gold);padding:6px 12px;margin:14px 14px 0 0;transition:.2s}.cs:hover{background:var(--gold);color:#000}
 /* metrics */
-.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
 .mp h3{display:flex;justify-content:space-between}.mp h3 em{font-style:normal;color:#9fe3a8}
 .bar2{height:12px;background:rgba(255,255,255,.07);margin:6px 0;position:relative;overflow:hidden}
 .bar2 i{position:absolute;left:0;top:0;bottom:0;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .2s}
@@ -117,22 +117,54 @@ h2 small{display:block;font:500 13px Tomorrow;letter-spacing:5px;color:var(--red
 .gauge circle{fill:none;stroke-width:10}.gauge .bg{stroke:rgba(255,255,255,.08)}.gauge .fg{stroke:var(--red2);stroke-dasharray:314;stroke-dashoffset:314;transition:stroke-dashoffset 1.8s ease .2s;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--red))}
 .show .gauge .fg{stroke-dashoffset:.3}
 .gauge b{font:44px 'Bebas Neue';color:#fff}
-/* arch */
-#arch{width:100%;min-width:760px}.archw{overflow-x:auto}
-#arch .n rect{fill:#0d0d13;stroke:var(--red);stroke-width:1.5;transition:.2s}
-#arch .n text{fill:#e8e0d8;font:500 12px Tomorrow;text-anchor:middle;pointer-events:none}
-#arch .n{cursor:pointer}#arch .n:hover rect,#arch .n.sel rect{fill:var(--red);filter:drop-shadow(0 0 8px var(--red))}
-#arch .e{stroke:var(--rd);stroke-width:1.5;fill:none}
-#arch .f{stroke:#ffd27a;stroke-width:2;stroke-dasharray:3 14;fill:none;animation:fl 1s linear infinite}
-@keyframes fl{to{stroke-dashoffset:-17}}
-#ainfo{margin-top:18px;min-height:110px}#ainfo h4{font-size:34px}
+
+/* mobile menu */
+#burger{display:none;width:42px;height:42px;background:none;border:1px solid var(--bd);flex-direction:column;justify-content:center;align-items:center;gap:5px;margin-left:auto;margin-right:10px}
+#burger i{display:block;width:20px;height:2px;background:var(--red2);transition:.3s}
+#burger.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}#burger.open i:nth-child(2){opacity:0}#burger.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#mnav{position:fixed;inset:0;background:rgba(4,4,10,.96);z-index:49;display:none;flex-direction:column;justify-content:center;padding:0 10vw;gap:4px}
+#mnav.open{display:flex}
+#mnav a{font:44px/1.15 'Bebas Neue';letter-spacing:3px;color:#fff;padding:4px 0}#mnav a:active,#mnav a.on{color:var(--red2)}
+@media(max-width:980px){#burger{display:flex}}
+@media(max-width:700px){
+ header{padding:10px 14px}.logo{width:76px;height:38px;font-size:16px}.resume{padding:6px 10px;font-size:11px;letter-spacing:1px}
+ section{padding:92px 20px 56px;min-height:auto}#home{min-height:100svh}
+ h1{font-size:clamp(52px,17vw,100px);-webkit-text-stroke-width:2px}h1 em{-webkit-text-stroke-width:2px}
+ .role{letter-spacing:2px}.lead{margin:14px 0 24px}
+ h2{margin-bottom:22px}.panel{padding:20px 18px}
+ .tl{padding-left:24px}.tl .panel>i{left:-24px;width:14px;height:14px}.tl:before{left:5px}
+ .panel h4{font-size:26px}.proj h4{font-size:28px}.stat b{font-size:46px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .edu .deg{font-size:30px}.edu-grid .panel{min-height:0}
+ .links{flex-direction:column;align-items:stretch}.links a{padding:12px 14px;word-break:break-all}
+ #shell{width:calc(100vw - 24px);height:min(72svh,520px)}#out{font-size:13px}#inp{font-size:16px}
+ #shbtn{left:12px;bottom:12px;padding:8px 12px}#totop{right:12px;bottom:12px;width:40px;height:40px}
+ #toast{bottom:64px;width:max-content;max-width:88vw;text-align:center}
+ #modal{padding:10px}#modal .box{padding:22px 18px;max-height:92svh}#modal h3{font-size:38px}
+ .cs{margin:12px 10px 0 0}.actions .term{font-size:12px;min-width:0}
+}
+@media(max-width:380px){#mnav a{font-size:36px}.resume{display:none}}
+.pbtns{display:flex;gap:12px;margin-top:14px}
+.pbtns .cs,.pbtns .gh{flex:1 1 0;margin:0;text-align:center;font:500 12px Tomorrow;letter-spacing:2px;text-transform:uppercase;padding:9px 12px;background:none;transition:.2s;display:block}
+.pbtns .gh{color:#3fb950;border:1px solid #3fb950}.pbtns .gh:hover{background:#3fb950;color:#000}
+@media(max-width:700px){.pbtns{margin-top:12px}.pbtns .cs{margin:0}}
+.proj{display:flex;flex-direction:column}
+.pbtns{margin-top:auto!important;padding-top:18px}
+.pbtns .cs{color:var(--gold);border:1px solid var(--gold)}
+.pbtns .cs:hover{background:var(--gold);color:#000}
+.w{display:inline-block;white-space:nowrap}
+h1{filter:drop-shadow(0 0 2px rgba(255,255,255,.55)) drop-shadow(0 0 10px rgba(255,26,26,.35))}
+.cert,.edu{container-type:inline-size}
+.cert h4{white-space:normal!important;font-size:clamp(26px,8cqw,34px)!important;line-height:1.1;text-wrap:balance}
+.edu .deg{white-space:nowrap!important;font-size:clamp(14px,5cqw,46px)!important;padding-left:12px}
+@media(max-width:700px){.actions .term{flex:none!important;width:100%;min-height:0;height:auto}}
 /* tilt cards */
 .tilt{transform-style:preserve-3d;transition:transform .15s ease-out,opacity .8s,border-color .3s;will-change:transform}
 .tilt .pop{transform:translateZ(30px)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:26px}
 .stat{text-align:center}.stat b{display:block;font:60px/1 'Bebas Neue';color:var(--red2)}
 .stat span{font:500 11px Tomorrow;letter-spacing:2px;text-transform:uppercase;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px;perspective:1000px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px;perspective:1000px}
 .panel h3{font:500 13px Tomorrow;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:500 12px Tomorrow;letter-spacing:1px;padding:4px 11px;border:1px solid var(--bd);background:rgba(200,16,46,.08);color:#d8cfc6;transition:.2s}
@@ -171,12 +203,12 @@ footer{text-align:center;padding:30px;font:12px Tomorrow;letter-spacing:4px;colo
 <header>
   <a href="#home" class="logo" aria-label="Home">ASC</a>
   <nav>
-    <a href="#home">Home</a><a href="#summary">Summary</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#metrics">Impact</a><a href="#projects">Projects</a><a href="#architecture">Arch</a><a href="#certifications">Certs</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#summary">Summary</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#metrics">Impact</a><a href="#projects">Projects</a><a href="#certifications">Certs</a><a href="#education">Education</a><a href="#contact">Contact</a>
   </nav>
-  <a class="resume" href="Abhinav_DevOps-Engineer_Resume.pdf" download="Abhinav_DevOps-Engineer_Resume.pdf">Resume ↓</a>
+  <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><a class="resume" href="Abhinav_DevOps-Engineer_Resume.pdf" download="Abhinav_DevOps-Engineer_Resume.pdf">Resume ↓</a>
 </header>
 
-<div id="boot"></div><div id="modal"><div class="box"><button class="x" aria-label="Close">×</button><div id="mbody"></div></div></div><div id="shell"><div class="bar"><span>abhi@aws — type help · Esc to close</span><b id="shx">✕</b></div><div id="out"></div><div class="row"><span>abhi@aws:~$</span><input id="inp" autocomplete="off" spellcheck="false" /></div></div><button id="shbtn">&gt;_ Terminal</button><div id="toast"></div><a id="totop" href="#home" aria-label="Back to top">↑</a><div id="hud"></div>
+<div id="mnav"></div><div id="boot"></div><div id="modal"><div class="box"><button class="x" aria-label="Close">×</button><div id="mbody"></div></div></div><div id="shback"></div><div id="shell"><div class="bar"><span>mystyx@ubuntu — type help · Esc to close</span><b id="shx">✕</b></div><div id="out"></div><div class="row"><span><b class="p">mystyx@ubuntu</b><b class="pb">:~$</b></span><input id="inp" autocomplete="off" spellcheck="false" /></div></div><button id="shbtn">&gt;_ Terminal</button><div id="toast"></div><a id="totop" href="#home" aria-label="Back to top">↑</a><div id="hud"></div>
 
 <main>
 <section id="home">
@@ -257,26 +289,20 @@ footer{text-align:center;padding:30px;font:12px Tomorrow;letter-spacing:4px;colo
     <div class="panel proj tilt rv"><h4 class="pop">Salt4Loki</h4>
       <p>Automated Grafana Loki deployment across 10+ production servers using SaltStack, cutting setup time ~80%, with an HA ring topology that improved log ingestion reliability ~40%.</p>
       <div class="chips"><span class="chip">SaltStack</span><span class="chip">Grafana Loki</span><span class="chip">High Available</span></div>
-      <button class="cs" data-case="0">Case study</button><a class="lnk" href="https://github.com/MYSTYX7/Salt4Loki" target="_blank">View on GitHub →</a></div>
+      <div class="pbtns"><button class="cs" data-case="0">Case study</button><a class="gh" href="https://github.com/MYSTYX7/Salt4Loki" target="_blank" rel="noopener">GitHub</a></div></div>
     <div class="panel proj tilt rv"><h4 class="pop">Particle41 — Terraform EKS</h4>
       <p>Containerized microservice on AWS EKS with Terraform and Kubernetes using GitOps. VPC, EKS, IAM and RBAC as code enabling blue/green deploys; setup time from hours to under 15 minutes.</p>
       <div class="chips"><span class="chip">EKS</span><span class="chip">Terraform</span><span class="chip">Kubernetes</span><span class="chip">VPC</span><span class="chip">IAM</span></div>
-      <button class="cs" data-case="1">Case study</button><a class="lnk" href="https://github.com/MYSTYX7/Particle41" target="_blank">View on GitHub →</a></div>
+      <div class="pbtns"><button class="cs" data-case="1">Case study</button><a class="gh" href="https://github.com/MYSTYX7/Particle41" target="_blank" rel="noopener">GitHub</a></div></div>
     <div class="panel proj tilt rv"><h4 class="pop">Infrastructure Automation</h4>
       <p>Multi-cloud automation playbooks and reusable Terraform modules for consistent provisioning across dev, staging and production. More dashboards and cloud-native projects on GitHub.</p>
       <div class="chips"><span class="chip">Linux</span><span class="chip">Terraform</span><span class="chip">AWS</span><span class="chip">Ansible</span><span class="chip">Jenkins</span></div>
-      <button class="cs" data-case="2">Case study</button><a class="lnk" href="https://github.com/MYSTYX7" target="_blank">github.com/MYSTYX7 →</a></div>
+      <div class="pbtns"><button class="cs" data-case="2">Case study</button><a class="gh" href="https://github.com/MYSTYX7" target="_blank" rel="noopener">GitHub</a></div></div>
   </div>
 </section>
 
-<section id="architecture">
-  <h2 class="rv"><small>// 07 — How it fits together</small>Architecture</h2>
-  <div class="panel rv"><div class="archw"><svg id="arch" viewBox="0 0 1000 440"></svg></div>
-    <div id="ainfo"></div></div>
-</section>
-
 <section id="certifications">
-  <h2 class="rv"><small>// 08 — Proven credentials</small>Certifications</h2>
+  <h2 class="rv"><small>// 07 — Proven credentials</small>Certifications</h2>
   <div class="grid">
     <div class="panel cert tilt rv"><a href="https://www.credly.com/badges/70e57983-3f01-4605-9ace-09bd438f4ccb/public_url" target="_blank"><h4 class="pop">Solutions Architect – Associate (SAA-C03)</h4><div class="org">Amazon Web Services 🔗</div></a></div>
     <div class="panel cert tilt rv"><a href="https://www.credly.com/badges/7851b8b3-3ba0-4a16-9514-08b16ca41cad/public_url" target="_blank"><h4 class="pop">Terraform Associate (HCTA0-003)</h4><div class="org">HashiCorp 🔗</div></a></div>
@@ -285,7 +311,7 @@ footer{text-align:center;padding:30px;font:12px Tomorrow;letter-spacing:4px;colo
 </section>
 
 <section id="education">
-  <h2 class="rv"><small>// 09 — Forged in the classroom</small>Education</h2>
+  <h2 class="rv"><small>// 08 — Forged in the classroom</small>Education</h2>
   <div class="edu-grid">
     <div class="panel edu tilt rv"><div class="date">2025</div><h4 class="pop deg">Cloud Computing &amp; DevOps Executive Program</h4><div class="org inst">Indian Institute of Technology, Roorkee<br><span>Jul 2024 – Jun 2025</span></div></div>
     <div class="panel edu tilt rv"><div class="date">2020</div><h4 class="pop deg">B.Tech — Electrical &amp; Electronics Engineering</h4><div class="org inst">Guru Gobind Singh Indraprastha University, Delhi<br><span>Aug 2016 – Jul 2020</span></div><div class="big">8.23 <small style="font:12px Tomorrow;letter-spacing:2px;color:var(--mut)">CGPA</small></div></div>
@@ -293,8 +319,8 @@ footer{text-align:center;padding:30px;font:12px Tomorrow;letter-spacing:4px;colo
 </section>
 
 <section id="contact" class="contact">
-  <div class="tag rv">// 10 — Let's connect</div>
-  <h2 class="rv">I don't fear downtime.<br><span style="color:var(--red2)">I eliminate it.</span></h2>
+  <div class="tag rv">// 09 — Let's connect</div>
+  <h2 class="rv">Have a cloud project in mind?<br><span style="color:var(--red2)">Let's build it right.</span></h2>
   <div class="links rv">
     <a href="mailto:cool.abhi@outlook.com">cool.abhi@outlook.com</a>
     <a href="tel:+918130510011">(+91) 8130510011</a>
@@ -312,7 +338,7 @@ footer{text-align:center;padding:30px;font:12px Tomorrow;letter-spacing:4px;colo
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 // hero title letters
 $('#title').childNodes.forEach(n=>{if(n.nodeType===3){n.replaceWith(...[...n.textContent].map((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.animationDelay=i*70+'ms';return s}))}});
-const em=$('#title em');em.innerHTML=[...em.textContent].map((c,i)=>`<span style="animation-delay:${600+i*45}ms">${c===' '?'&nbsp;':c}</span>`).join('');
+const em=$('#title em');{let k=0;em.innerHTML=em.textContent.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<span style="animation-delay:${600+(k++)*45}ms">${c}</span>`).join('')}</span>`).join(' ')}
 // skills
 const skills={"AWS Services":"EC2 S3 VPC IAM ELB Lambda CloudWatch EKS","IaC & Config Mgmt":"Terraform Ansible SaltStack","Containers":"Docker Kubernetes Helm","CI/CD":"Jenkins ArgoCD GitHub-Actions","Monitoring":"Prometheus Grafana Loki Splunk CloudWatch","Scripting & OS":"Bash Python JavaScript Linux(KVM/QEMU) Windows","Databases":"Aerospike PostgreSQL MongoDB MySQL MariaDB","DevSecOps":"SonarQube Trivy"};
 $('#skillgrid').innerHTML=Object.entries(skills).map(([k,v])=>`<div class="panel tilt rv"><h3 class="pop">${k}</h3><div class="chips pop">${v.split(' ').map(x=>`<span class="chip">${x.replace('-',' ')}</span>`).join('')}</div></div>`).join('');
@@ -359,21 +385,14 @@ function stars(n,size,spread,speed){
 const layers=[stars(mob?900:2200,2.2,400,.004),stars(mob?250:600,4,300,.008),stars(mob?30:70,9,250,.012)];
 // shooting stars
 const shoot=[];for(let i=0;i<3;i++){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(-6,0,0)]);const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xcfe0ff,transparent:true,opacity:0}));scene.add(l);shoot.push({l,life:0,wait:Math.random()*300})}
-// hero core (small planet-like wireframe orb)
-const orbScene=new THREE.Scene(),orbCam=new THREE.PerspectiveCamera(35,1,.1,50);orbCam.position.z=8;const core=new THREE.Group();orbScene.add(core);renderer.autoClear=false;
-const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(1.3,2),new THREE.MeshBasicMaterial({color:0xe74c3c,wireframe:true,transparent:true,opacity:.55}));
-const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.012,8,120),new THREE.MeshBasicMaterial({color:0xc8902b}));
-core.add(new THREE.Mesh(new THREE.SphereGeometry(1.27,48,48),new THREE.MeshBasicMaterial({color:0x12050a})));core.add(ico);
-const moon=new THREE.Mesh(new THREE.SphereGeometry(.09,16,16),new THREE.MeshBasicMaterial({color:0xffd27a}));core.add(moon);
-const halo=new THREE.Mesh(new THREE.SphereGeometry(1.42,48,48),new THREE.MeshBasicMaterial({color:0xc8102e,transparent:true,opacity:.07,side:THREE.BackSide}));core.add(halo);
 // click burst
 const bN=100,bGeo=new THREE.BufferGeometry(),bPos=new Float32Array(bN*3),bVel=[];
 bGeo.setAttribute('position',new THREE.BufferAttribute(bPos,3));
 const burst=new THREE.Points(bGeo,new THREE.PointsMaterial({color:0xffd27a,size:.1,transparent:true,opacity:0}));cam.add(burst);burst.position.set(0,0,-8);
-addEventListener('click',()=>{pulse=1;for(let i=0;i<bN;i++){bPos[i*3]=bPos[i*3+1]=bPos[i*3+2]=0;bVel[i]=new THREE.Vector3().randomDirection().multiplyScalar(.03+Math.random()*.1)}burst.userData.t=1});
+addEventListener('click',()=>{pulse=1;for(let i=0;i<bN;i++){bPos[i*3]=bPos[i*3+1]=bPos[i*3+2]=0;bVel[i]=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(.03+Math.random()*.1)}burst.userData.t=1});
 function resize(){renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
-const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let ease=0,sp=0,osz=240,ox=innerWidth*.6,oy=80;
+const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;let ease=0,sp=0;
 (function loop(){
   requestAnimationFrame(loop);const t=clock.getElapsedTime();ease+=(energy-ease)*.08;pulse*=.95;
   sp+=((prog)-sp)*.05;
@@ -382,18 +401,9 @@ const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion:reduce)
   // shooting stars
   shoot.forEach(s=>{if(s.life<=0){if(--s.wait<0){s.life=1;s.l.position.set((Math.random()-.2)*60,10+Math.random()*20,-40-Math.random()*40);s.wait=250+Math.random()*500}}
     else{s.life-=.025;s.l.position.x-=1.6;s.l.position.y-=.7;s.l.material.opacity=Math.max(0,s.life)}});
-  const hero=Math.max(0,1-prog*8),isMob=innerWidth<800;
-  const tgt=(isMob?130:240)*hero+(isMob?64:100)*(1-hero),k=1+ease*.18+pulse*.2;
-  osz+=(tgt*k-osz)*.08;
-  const tx=(innerWidth-tgt-(isMob?14:innerWidth*.07))*hero+(innerWidth-tgt-22)*(1-hero),ty=(isMob?66:78)*hero+(innerHeight-tgt-22)*(1-hero);
-  ox+=(tx-ox)*.08;oy+=(ty-oy)*.08;
-  const r=reduce?0:1+ease*3+pulse*4;ico.rotation.y=t*.3*r;ico.rotation.x=t*.12*r;
-  moon.position.set(Math.cos(t*1.2*r)*2,Math.sin(t*.8)*.5,Math.sin(t*1.2*r)*2);
-  core.rotation.y+=((nx*.4)-core.rotation.y)*.05;core.rotation.x+=((ny*.3)-core.rotation.x)*.05;
   if(burst.userData.t>0){burst.userData.t-=.02;burst.material.opacity=Math.max(0,burst.userData.t);for(let i=0;i<bN;i++){bPos[i*3]+=bVel[i].x;bPos[i*3+1]+=bVel[i].y;bPos[i*3+2]+=bVel[i].z}bGeo.attributes.position.needsUpdate=true}
   cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur.style.transform=`translate(${cx}px,${cy}px)`;
-  renderer.setScissorTest(false);renderer.setViewport(0,0,innerWidth,innerHeight);renderer.clear();renderer.render(scene,cam);
-  const vy=innerHeight-oy-osz;renderer.setScissorTest(true);renderer.setViewport(ox,vy,osz,osz);renderer.setScissor(ox,vy,osz,osz);renderer.clearDepth();renderer.render(orbScene,orbCam);
+  renderer.render(scene,cam);
 })();
 })();
 
@@ -417,65 +427,45 @@ const CASES=[
 {t:'Salt4Loki',p:'Rolling out Grafana Loki by hand across 10+ production servers was slow and error-prone.',a:'Automated the whole deployment with SaltStack states and designed a high-availability ring topology for log ingestion.',r:['~80% less setup time','Zero deployment errors','~40% better log ingestion reliability'],s:['SaltStack','Grafana Loki','High Availability'],g:'https://github.com/MYSTYX7/Salt4Loki'},
 {t:'Particle41 — Terraform EKS',p:'A containerized microservice needed a repeatable, production-grade home on AWS with a GitOps workflow.',a:'Provisioned VPC, EKS, IAM and RBAC entirely as Terraform code, then deployed the service on Kubernetes using a GitOps architecture that supports blue/green releases.',r:['Environment setup: hours → under 15 min','Repeatable blue/green deployments'],s:['EKS','Terraform','Kubernetes','VPC','IAM'],g:'https://github.com/MYSTYX7/Particle41'},
 {t:'Infrastructure Automation',p:'Environments drifted apart because dev, staging and production were provisioned differently.',a:'Wrote multi-cloud automation playbooks and reusable Terraform modules so every environment is built the same way.',r:['Consistent, repeatable provisioning','Reusable modules across environments'],s:['Linux','Terraform','AWS','Ansible','Jenkins'],g:'https://github.com/MYSTYX7'}];
-const NODES={
-dev:[70,200,'Developer','Commits code and infrastructure changes. Everything downstream is automated.'],
-git:[210,200,'GitHub','Source of truth for application code and Terraform. Pull requests trigger the pipelines.'],
-ci:[360,110,'GitHub Actions / Jenkins','CI/CD pipelines I built to test, build and ship Dockerized apps. Cut deployment time ~30% (Jenkins optimization).'],
-sec:[360,290,'SonarQube · Trivy','DevSecOps gates: static code analysis and container image scanning before anything ships.'],
-reg:[520,200,'Docker Image','Containerized builds produced by the pipeline and promoted to the cluster.'],
-argo:[660,110,'ArgoCD','GitOps delivery: the cluster state follows what is in Git, with controlled rollout strategies.'],
-eks:[790,200,'AWS EKS','Kubernetes on AWS with Helm releases, HPA, probes, RBAC and NGINX Ingress. ~99.9% uptime on production workloads.'],
-ing:[920,110,'NGINX Ingress','Traffic entry to the cluster services.'],
-tf:[520,370,'Terraform','All infrastructure as code with reusable modules across AWS and Azure. Cut provisioning time ~30% and removed config drift.'],
-vpc:[690,370,'VPC · IAM · EC2 · S3','Core AWS foundation: networking, access control, compute and storage. VPC optimization improved network performance ~20%.'],
-mon:[900,300,'Prometheus · Grafana · Loki','Metrics, dashboards and logs. Improved alert visibility and reduced MTTR by ~30%.']};
-const EDGES=[['dev','git'],['git','ci'],['ci','sec'],['ci','reg'],['sec','reg'],['reg','argo'],['argo','eks'],['eks','ing'],['tf','vpc'],['vpc','eks'],['eks','mon']];
 /* ---------- case modal ---------- */
 const modal=$('#modal');
 function openCase(i){const c=CASES[i];$('#mbody').innerHTML=`<div class="tag">// Case study</div><h3>${c.t}</h3><h5>The problem</h5><p>${c.p}</p><h5>What I did</h5><p>${c.a}</p><h5>Results</h5><div class="res">${c.r.map(x=>`<span>${x}</span>`).join('')}</div><h5>Stack</h5><div class="chips">${c.s.map(x=>`<span class="chip">${x}</span>`).join('')}</div><a class="lnk" style="margin-top:22px" href="${c.g}" target="_blank">View on GitHub →</a>`;modal.classList.add('open')}
 $$('.cs').forEach(b=>b.addEventListener('click',()=>openCase(+b.dataset.case)));
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.classList.contains('x'))modal.classList.remove('open')});
 /* ---------- metrics ---------- */
-const M=[['Provisioning time',70,'-30%','Terraform IaC'],['MTTR',70,'-30%','Prometheus + Grafana'],['Deployment time',70,'-30%','Jenkins pipelines'],['Loki setup time',20,'-80%','SaltStack automation'],['Config errors',60,'-40%','Ansible'],['Page load time',65,'-35%','Lambda + API Gateway']];
+const M=[['Provisioning time',70,'-30%','Terraform IaC'],['MTTR',70,'-30%','Prometheus + Grafana'],['Deployment time',70,'-30%','Jenkins pipelines'],['Config errors',60,'-40%','Ansible'],['Page load time',65,'-35%','Lambda + API Gateway']];
 $('#mgrid').innerHTML=`<div class="panel mp rv"><h3>Uptime <em>● OK</em></h3><div class="gauge"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50"/></svg><div><b>99.9%</b><br><small>Production workloads</small></div></div></div>`+M.map(m=>`<div class="panel mp rv"><h3>${m[0]} <em>${m[2]}</em></h3><small>Before</small><div class="bar2 b"><i></i></div><small>After · ${m[3]}</small><div class="bar2 a"><i style="--w:${m[1]}%"></i></div></div>`).join('');
 $$('#mgrid .rv').forEach(el=>io.observe(el));
-/* ---------- architecture ---------- */
-(function(){const svg=$('#arch'),NS='http://www.w3.org/2000/svg',W=Object.keys(NODES);let h='';
-EDGES.forEach(([a,b])=>{const A=NODES[a],B=NODES[b],d=`M${A[0]} ${A[1]} L${B[0]} ${B[1]}`;h+=`<path class="e" d="${d}"/><path class="f" d="${d}"/>`});
-W.forEach(k=>{const n=NODES[k],w=Math.max(100,n[2].length*7.4+20);h+=`<g class="n" data-k="${k}"><rect x="${n[0]-w/2}" y="${n[1]-22}" width="${w}" height="44" rx="2"/><text x="${n[0]}" y="${n[1]+4}">${n[2]}</text></g>`});
-svg.innerHTML=h;
-function sel(k){$$('#arch .n').forEach(g=>g.classList.toggle('sel',g.dataset.k===k));$('#ainfo').innerHTML=`<div class="date">// click any node</div><h4>${NODES[k][2]}</h4><p>${NODES[k][3]}</p>`}
-$$('#arch .n').forEach(g=>g.addEventListener('click',()=>sel(g.dataset.k)));sel('eks')})();
 /* ---------- working terminal ---------- */
 (function(){
 const sh=$('#shell'),out=$('#out'),inp=$('#inp'),hist=[];let hi=0;
 const go=id=>{document.getElementById(id).scrollIntoView({behavior:'smooth'})};
 const P=t=>{out.innerHTML+=t+'\n';out.scrollTop=out.scrollHeight};
 const CMD={
-help:()=>P('<span class="h">Commands</span>\n  about        who I am\n  skills       tech stack\n  experience   work history\n  projects     personal projects (try: project 1)\n  project N    open a case study (1-3)\n  metrics      jump to impact dashboard\n  arch         jump to architecture\n  certs        certifications\n  education    degrees\n  contact      how to reach me\n  resume       download my resume\n  github / linkedin   open profiles\n  whoami, ls, date, neofetch, clear, exit'),
+help:()=>{const H=[['about','who I am'],['skills','tech stack'],['experience','work history'],['projects','personal projects'],['project N','open a case study (1-3)'],['metrics','jump to impact dashboard'],['certs','certifications'],['education','degrees'],['contact','how to reach me'],['resume','download my resume'],['github / linkedin','open profiles'],['whoami · ls · date · neofetch','fun stuff'],['clear · exit','tidy up']];P('<span class="h">Available commands</span>\n'+H.map(([a,b])=>'  <span class="v">'+a.padEnd(30)+'</span><span class="m">—</span> '+b).join('\n'))},
 about:()=>{P('AWS Solutions Architect & HashiCorp Terraform Associate. 4+ years building and operating production cloud infrastructure on AWS & Azure.');go('summary')},
-skills:()=>{P(Object.entries(skills).map(([k,v])=>`<span class="c">${k}</span>: ${v.split(' ').join(', ')}`).join('\n'));go('skills')},
-experience:()=>{P('<span class="c">Cloud & AWS DevOps Consultant</span>  Freelance        Apr 2024 — May 2026\n<span class="c">AWS DevOps Engineer</span>             AlmaBetter       Jan 2023 — Feb 2024\n<span class="c">Fullstack Engineer</span>              AT &amp; Co.       Jan 2022 — Dec 2022');go('experience')},
+skills:()=>{P(Object.entries(skills).map(([k,v])=>`<span class="c">${k.padEnd(18)}</span><span class="m">│</span> `+v.split(' ').map(x=>`<span class="v">${x}</span>`).join('<span class="m">, </span>')).join('\n'));go('skills')},
+experience:()=>{P('<span class="c">Cloud &amp; AWS DevOps Consultant</span>  <span class="v">Freelance</span>   <span class="m">Apr 2024 — May 2026</span>\n<span class="c">AWS DevOps Engineer</span>           <span class="v">AlmaBetter</span>  <span class="m">Jan 2023 — Feb 2024</span>\n<span class="c">Fullstack Engineer</span>            <span class="v">AT &amp; Co.</span>   <span class="m">Jan 2022 — Dec 2022</span>');go('experience')},
 projects:()=>{P(CASES.map((c,i)=>`${i+1}. <span class="c">${c.t}</span>`).join('\n')+'\nRun <span class="h">project N</span> for the case study.');go('projects')},
 project:a=>{const i=+a-1;if(CASES[i]){P('Opening '+CASES[i].t+'...');openCase(i)}else P('usage: project 1|2|3')},
 metrics:()=>{P('Jumping to the impact dashboard...');go('metrics')},
-arch:()=>{P('Jumping to the architecture diagram...');go('architecture')},
 certs:()=>{P('AWS Solutions Architect – Associate (SAA-C03)\nHashiCorp Terraform Associate (HCTA0-003)\nPG Certification in Cloud Computing & DevOps — IIT Roorkee');go('certifications')},
 education:()=>{P('IIT Roorkee — Cloud Computing & DevOps Executive Program (2025)\nGGSIPU Delhi — B.Tech EEE, 8.23 CGPA (2020)');go('education')},
 contact:()=>{P('email:    cool.abhi@outlook.com\nphone:    (+91) 8130510011\nlinkedin: <a href="https://linkedin.com/in/abhisc" target="_blank">linkedin.com/in/abhisc</a>\ngithub:   <a href="https://github.com/MYSTYX7" target="_blank">github.com/MYSTYX7</a>');go('contact')},
 resume:()=>{P('Downloading resume...');$('.resume').click()},
 github:()=>{P('Opening GitHub...');open('https://github.com/MYSTYX7')},
 linkedin:()=>{P('Opening LinkedIn...');open('https://linkedin.com/in/abhisc')},
-whoami:()=>P('abhinav — AWS DevOps Engineer. "I don\'t fear downtime. I eliminate it."'),
-ls:()=>P('summary/  skills/  experience/  metrics/  projects/  architecture/  certs/  education/  contact/'),
+whoami:()=>P('abhinav — AWS DevOps Engineer. Building reliable, automated cloud infrastructure.'),
+ls:()=>P('summary/  skills/  experience/  metrics/  projects/  certs/  education/  contact/'),
 date:()=>P(new Date().toString()),
-neofetch:()=>P('<span class="c">abhi@aws</span>\n------------\nOS:      Linux (KVM & QEMU)\nCloud:   AWS, Azure\nIaC:     Terraform, Ansible, SaltStack\nOrch:    Kubernetes (EKS), Helm\nCI/CD:   GitHub Actions, Jenkins, ArgoCD\nObs:     Prometheus, Grafana, Loki\nUptime:  99.9%'),
+neofetch:()=>P('<span class="p">mystyx</span><span class="m">@</span><span class="pb">ubuntu</span>\n<span class="m">------------</span>\n<span class="c">OS:</span>      Linux (KVM & QEMU)\n<span class="c">Cloud:</span>   AWS, Azure\n<span class="c">IaC:</span>     Terraform, Ansible, SaltStack\n<span class="c">Orch:</span>    Kubernetes (EKS), Helm\n<span class="c">CI/CD:</span>   GitHub Actions, Jenkins, ArgoCD\n<span class="c">Obs:</span>     Prometheus, Grafana, Loki\n<span class="c">Uptime:</span>  99.9%'),
 sudo:()=>P('abhi is not in the sudoers file. This incident will be reported. 😉'),
 clear:()=>{out.innerHTML=''},
 exit:()=>close()};
-function run(l){P('<span class="c">abhi@aws:~$</span> '+l.replace(/</g,'&lt;'));const [c,...a]=l.trim().split(/\s+/);if(!c)return;(CMD[c.toLowerCase()]||(()=>P(`command not found: ${c}. Type <span class="h">help</span>.`)))(a[0])}
-function openSh(){sh.classList.add('open');setTimeout(()=>inp.focus(),300);if(!out.innerHTML)P('Welcome! Type <span class="h">help</span> to see what you can do.')}
-function close(){sh.classList.remove('open');inp.blur()}
+function run(l){P('<span class="p">mystyx@ubuntu</span><span class="pb">:~$</span> <span class="cm">'+l.replace(/</g,'&lt;')+'</span>');const [c,...a]=l.trim().split(/\s+/);if(!c)return;(CMD[c.toLowerCase()]||(()=>P(`command not found: ${c}. Type <span class="h">help</span>.`)))(a[0])}
+const bk=$('#shback');bk.addEventListener('click',()=>close());
+function openSh(){sh.classList.add('open');bk.classList.add('on');setTimeout(()=>inp.focus(),300);if(!out.innerHTML)P('Welcome! Type <span class="h">help</span> to see what you can do.')}
+function close(){sh.classList.remove('open');bk.classList.remove('on');inp.blur()}
 inp.addEventListener('keydown',e=>{e.stopPropagation();
  if(e.key==='Enter'){const v=inp.value;if(v.trim())hist.push(v);hi=hist.length;run(v);inp.value=''}
  else if(e.key==='ArrowUp'){hi=Math.max(0,hi-1);inp.value=hist[hi]||'';e.preventDefault()}
@@ -489,6 +479,12 @@ $('.actions .term').addEventListener('click',openSh);
 addEventListener('keydown',e=>{if(e.key==='`'){e.preventDefault();sh.classList.contains('open')?close():openSh()}if(e.key==='Escape'){close();modal.classList.remove('open')}});
 setTimeout(()=>{const t=$('#toast');t.textContent='Tip: press ` or click the terminal';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)},2600);
 })();
+
+/* mobile menu */
+(function(){const b=$('#burger'),m=$('#mnav');m.innerHTML=$$('header nav a').map(a=>`<a href="${a.getAttribute('href')}">${a.textContent==='Certs'?'Certifications':a.textContent}</a>`).join('');
+const tog=o=>{m.classList.toggle('open',o);b.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+b.addEventListener('click',()=>tog(!m.classList.contains('open')));m.addEventListener('click',e=>{if(e.target.tagName==='A')tog(false)});
+addEventListener('resize',()=>{if(innerWidth>980)tog(false)})})();
 </script>
 </body>
 </html>
